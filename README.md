@@ -6,6 +6,7 @@ A small project for learning about markets, and about working with an AI agent, 
 - **Step 2:** test one simple trading rule on those prices, which is called a backtest. [Jump to it](#step-2-does-a-simple-rule-beat-doing-nothing).
 - **Step 3:** have a second agent, the Skeptic, try to prove that test wrong. [Jump to it](#step-3-the-skeptic).
 - **Step 4:** test a second rule, owning the strongest parts of the market. [Jump to it](#step-4-ride-the-strongest-sectors).
+- **Step 5:** follow that rule in a practice account, going forward from today. [Jump to it](#step-5-paper-trading).
 
 Every rule we try is listed in [RULES.md](RULES.md), written down before it is tested.
 
@@ -36,6 +37,8 @@ python chart_sectors.py
 python check_sectors.py
 python skeptic/step4/blind_test.py
 python skeptic/step4/attack_test.py
+python check_trade.py
+python trade.py
 ```
 
 If `python` isn't recognized, use `py` instead. Command Prompt (`cmd`) works as well as PowerShell.
@@ -58,6 +61,11 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `skeptic/step2/attack_test.py` | The Skeptic's attacks on our claims. |
 | `skeptic/step2/report.md` | What the Skeptic concluded. |
 | `RULES.md` | Every rule we have tried, each written down before its test. |
+| `trade.py` | Works out the practice orders for the step 5 account. Sends nothing unless told to. |
+| `alpaca.py` | Talks to Alpaca's paper trading account. |
+| `check_trade.py` | Tries to make `trade.py` do something dangerous, using a made-up account. |
+| `.github/workflows/paper-trade.yml` | Tells GitHub when to run `trade.py`. |
+| `.github/workflows/check.yml` | Tests each pull request before it is merged. |
 | `sectors.py` | Pretends to follow the step 4 rule, and prints how it did. |
 | `chart_sectors.py` | Draws that comparison, and which funds the rule owned. |
 | `check_sectors.py` | Tries to catch the step 4 test cheating or getting its sums wrong. |
@@ -190,3 +198,48 @@ It wrote its own version first, without seeing our code or results, and got the 
 - It is one stretch of history, with only a few big crashes in it.
 - Taxes are left out. The rule swaps funds about eight times a year, so in a normal account it would owe tax far sooner than someone holding SPY.
 - This is the second rule we have tried. The more we try, the likelier one wins by luck.
+
+## Step 5: paper trading
+
+`trade.py` follows the step 4 rule in an [Alpaca](https://alpaca.markets) paper account, which holds pretend money at real prices. No AI makes any decision. It uses the same `decide()` function that was tested in step 4.
+
+**What happens on its own**
+
+- GitHub runs it every weekday evening, at 6:37 PM New York time in winter and 7:37 PM in summer. GitHub sometimes starts late or skips a run, so a backup runs five hours later.
+- On most nights it only writes down what the account is worth.
+- When the month's last trading day has just ended, it ranks the ten funds and queues orders for the next market open.
+
+**Where to look**
+
+- [The log](../../blob/paper-log/log.csv) appears after the first evening run. It has one line per day: what it did, why, and what the same money would be worth in SPY. It lives on its own branch, called `paper-log`, so your copy of `main` never changes by itself.
+- The **Actions** tab has everything each run printed.
+- If a run fails, it opens an issue called "Paper trading needs a look" and assigns it to you.
+
+**Turn it off**
+
+On GitHub, open **Actions**, click **Paper trade** on the left, then the **...** button, then **Disable workflow**. Orders already queued stay in place, so cancel those on Alpaca's site if you don't want them.
+
+**Run it by hand**
+
+On that same page, **Run workflow** gives three choices:
+
+- **practice** shows the orders and sends nothing.
+- **send** is what the evening run does, so it only trades at the end of a month.
+- **send late** uses the last month end, for when that night was missed or an order did not fill.
+
+**It refuses to trade when**
+
+- a price is missing or old, or Yahoo and Alpaca disagree
+- one buy would use more than 40% of the account
+- the account holds something the rule never buys, or has an order it did not place
+- the market is open or about to open
+
+**Your keys** live in GitHub's Secrets page, not in the code. This repository is public, so anyone can read the log and what each run printed. Neither ever includes the keys.
+
+**How it differs from the step 4 test**
+
+- It keeps 1% in cash and buys whole shares only, because the opening price isn't known when the order is sent.
+- Alpaca's paper account doesn't pay dividends, so the SPY comparison leaves them out as well.
+- It pays no trading costs, and Alpaca's practice fills are often a little off the official opening price.
+
+One trade a month is very little evidence. This shows whether the system works by itself, not whether the rule is good.

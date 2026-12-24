@@ -1,0 +1,90 @@
+# Runs trade.py by itself, on GitHub's computers. It uses practice money only.
+# To stop it: Actions tab > Paper trade > the "..." button > Disable workflow.
+name: Paper trade
+
+on:
+  schedule:
+    # These times are in UTC, five hours ahead of New York in winter and four in summer.
+    - cron: "37 23 * * 1-5"  # weekday evenings, 6:37 PM or 7:37 PM in New York
+    - cron: "37 4 * * 2-6"   # a backup later that night, in case GitHub skipped the first
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to do
+        type: choice
+        options: [practice, send, send late]
+        default: practice
+
+permissions:
+  contents: write  # to save the log
+  issues: write    # to tell you when something went wrong
+
+concurrency: paper-trade  # never two at once
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Check the safety limits still work
+        run: python check_trade.py
+
+      - name: Open the log
+        run: |
+          # The log lives on its own branch, so main only changes when you change it.
+          if git ls-remote --exit-code --heads origin paper-log; then
+            git fetch --depth 1 origin paper-log
+            git worktree add -B paper-log log FETCH_HEAD
+          else
+            git worktree add --orphan -b paper-log log
+          fi
+
+      - name: Follow the rule
+        shell: bash
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          MODE: ${{ inputs.mode || 'send' }}
+        run: |
+          case "$MODE" in
+            practice)    options="" ;;
+            send)        options="--send" ;;
+            "send late") options="--send --late" ;;
+          esac
+          python trade.py $options 2>&1 | tee output.txt  # this step fails if trade.py does
+
+      - name: Save the log
+        if: always()
+        run: |
+          cd log
+          [ -f log.csv ] || exit 0
+          git add log.csv
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Log for $(date -u +%F)"
+          git push origin paper-log
+
+      - name: Tell the owner if it failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Paper trading needs a look"
+          {
+            [ -f output.txt ] && sed 's/^/    /' output.txt
+            echo
+            echo "Full run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > message.md
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file message.md
+          else
+            gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file message.md
+          fi

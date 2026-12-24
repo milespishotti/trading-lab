@@ -21,17 +21,18 @@ def fetch(ticker, start):
         return json.load(response)["chart"]["result"][0]
 
 
-def to_table(ticker, result, start):
+def to_table(ticker, result, start, before=None):
     dates = pd.to_datetime(result["timestamp"], unit="s", utc=True)
     table = pd.DataFrame(result["indicators"]["quote"][0])
     table["adj_close"] = result["indicators"]["adjclose"][0]["adjclose"]
     table.insert(0, "date", dates.tz_convert(NEW_YORK).strftime("%Y-%m-%d"))
     table = table[["date", "open", "high", "low", "close", "adj_close", "volume"]]
 
-    # Today's price is still moving, so keep finished days only.
-    today = pd.Timestamp.now(tz=NEW_YORK).strftime("%Y-%m-%d")
+    # Today's price is still moving, so keep finished days only. trade.py runs after the
+    # market has closed, so it passes its own `before` to keep today as well.
+    before = before or pd.Timestamp.now(tz=NEW_YORK).strftime("%Y-%m-%d")
     first = FIRST_REAL_DAY.get(ticker, start)
-    return table[(table["date"] >= first) & (table["date"] < today)]
+    return table[(table["date"] >= first) & (table["date"] < before)]
 
 
 def save_all(tickers, start, folder):
