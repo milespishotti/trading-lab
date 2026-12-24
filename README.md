@@ -95,7 +95,7 @@ What $100 became by December 23, 2026:
 
 - **The rule made less money on six of the eight.** It won on Nvidia and Palantir.
 - **It usually made the worst drop smaller.** On SPY the worst fall was 24% instead of 34%. Lockheed Martin was the exception.
-- **It softens crashes, then misses the rebound.** In the 2020 crash SPY fell 34% and the rule lost 19%. But by the time SPY was back at its old high, the rule was still down 9%, because it bought back in late.
+- **On SPY it softened most crashes, then fell behind in the rebound.** In the 2020 crash SPY fell 34% and the rule lost 19%. But by the time SPY was back at its old high, the rule was still down 9%. Two things did most of that. A false alarm cost 6.7%: it sold on February 28 and bought back two trading days later at a higher price. Then it sold on March 6 and waited until May 28 to buy back, which cost 4.3%.
 - **Sideways prices hurt it most.** Lockheed Martin kept crossing its average, so the rule kept selling low and buying back higher, 113 trades in all. Traders call this a whipsaw.
 - **The Nvidia win is fragile.** On October 6, 2026 the rule was behind. It pulled ahead because it sold before most of the crash that followed.
 
@@ -107,7 +107,7 @@ What $100 became by December 23, 2026:
 
 **Check it without reading the code**
 
-- Run `check_backtest.py`. It includes a six-day example you can redo on paper.
+- Run `check_backtest.py`. It includes a seven-day example you can redo on paper.
 - Break it on purpose: in `backtest.py`, change `above.shift(1)` to `above.shift(0)`, which lets the rule peek. `backtest.py` will show much better results, and `check_backtest.py` should say FAIL. Then change it back.
 
 **What this does not prove**
@@ -125,7 +125,9 @@ It worked in two jobs, each started fresh with no memory of our conversation:
 1. **Blind.** It got the rule in words and the prices, and was told not to open our code or results. It wrote its own backtest.
 2. **Attack.** It got our code and our claims, and tried to break each one.
 
-It reports problems and is told not to fix them, so step 2 above still says what it said before the Skeptic read it.
+It reports problems and is told not to fix them. Its report describes step 2 as it was when the Skeptic read it.
+
+**Fixed since the report:** the explanation of the 2020 crash, and the two kinds of cheating that `check_backtest.py` missed. So section 8 of `attack_test.py` now says FAIL for every kind of cheating it tries, where the saved `attack_results.txt` still shows two as PASS.
 
 **The blind job was not perfectly blind.** The project's saved notes reached it by accident, and they held our results for SPY, Nvidia and Palantir. Its matches on the other five stocks are the stronger evidence.
 
