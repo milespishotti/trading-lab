@@ -3,7 +3,7 @@ import sys
 
 import pandas as pd
 
-from settings import BENCHMARK, DATA, SECTOR_DATA, SECTORS, STOCKS
+from settings import BENCHMARK, DATA, DIP_DATA, SECTOR_DATA, SECTORS, STOCKS
 
 problems = 0
 
@@ -45,6 +45,8 @@ if __name__ == "__main__":
     check_all(STOCKS, DATA)
     print("\nSector funds, step 4")
     check_all({BENCHMARK: STOCKS[BENCHMARK], **SECTORS}, SECTOR_DATA)
+    print("\nSPY since it began, step 6")
+    check_all({BENCHMARK: STOCKS[BENCHMARK]}, DIP_DATA)
     print()
     print(f"{problems} checks FAILED." if problems else "All checks passed.")
     sys.exit(bool(problems))

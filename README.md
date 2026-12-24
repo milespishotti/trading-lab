@@ -7,6 +7,7 @@ A small project for learning about markets, and about working with an AI agent, 
 - **Step 3:** have a second agent, the Skeptic, try to prove that test wrong. [Jump to it](#step-3-the-skeptic).
 - **Step 4:** test a second rule, owning the strongest parts of the market. [Jump to it](#step-4-ride-the-strongest-sectors).
 - **Step 5:** follow that rule in a practice account, going forward from today. [Jump to it](#step-5-paper-trading).
+- **Step 6:** test a third rule, buying the dip. [Jump to it](#step-6-buy-the-dip).
 
 Every rule we try is listed in [RULES.md](RULES.md), written down before it is tested.
 
@@ -39,6 +40,11 @@ python skeptic/step4/blind_test.py
 python skeptic/step4/attack_test.py
 python check_trade.py
 python trade.py
+python dip.py
+python chart_dip.py
+python check_dip.py
+python skeptic/step6/blind_test.py
+python skeptic/step6/attack_test.py
 ```
 
 If `python` isn't recognized, use `py` instead. Command Prompt (`cmd`) works as well as PowerShell.
@@ -70,6 +76,10 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `chart_sectors.py` | Draws that comparison, and which funds the rule owned. |
 | `check_sectors.py` | Tries to catch the step 4 test cheating or getting its sums wrong. |
 | `skeptic/step4/` | The Skeptic's own version, attacks and report for step 4. |
+| `dip.py` | Pretends to follow the step 6 rule, and prints how it did. |
+| `chart_dip.py` | Draws that comparison, and where the random versions ended. |
+| `check_dip.py` | Tries to catch the step 6 test cheating or getting its sums wrong. |
+| `skeptic/step6/` | The Skeptic's own version, attacks and report for step 6. |
 
 ## How to trust it without reading every line
 
@@ -243,3 +253,50 @@ On that same page, **Run workflow** gives three choices:
 - It pays no trading costs, and Alpaca's practice fills are often a little off the official opening price.
 
 One trade a month is very little evidence. This shows whether the system works by itself, not whether the rule is good.
+
+## Step 6: buy the dip
+
+**The rule:** when SPY closes lower three days in a row, buy it at the next morning's open and sell five trading days later. The rest of the time, wait in cash. The exact wording is in [RULES.md](RULES.md), saved before the test was run.
+
+![The rule against holding SPY and against random days](charts/dip.png)
+
+What $100 became from February 4, 1993 to December 23, 2026:
+
+| | After costs | Before costs | Worst drop, after costs |
+|---|---|---|---|
+| **The rule** | **$262** | $609 | -35% |
+| SPY, buy and hold | **$2,990** | $2,993 | -55% |
+| The middle of 10,000 random versions | $100 | $232 | |
+
+The random versions trade as often as the rule and pay the same costs, but buy on random days.
+
+**What happened**
+
+- **It lost badly to holding SPY,** even with no costs. It owned SPY only 25% of the time, so its money sat still for most of the climb.
+- **It beat buying on random days.** It finished ahead of 98.9% of the random versions. The bar we set in advance was 98.3%, so it passed. That pass is fragile, as the Skeptic shows below.
+- **Dips did help.** SPY rose 0.46% in the average trade, against 0.23% over any five trading days.
+- **Costs took more than half of the final money.** Each trade costs 0.2% to get in and out, out of an average gain of 0.46%. With 421 trades, that turned $609 into $262.
+
+**What the Skeptic found**
+
+It wrote its own version first, without seeing our code or results, and got the same numbers. Then it attacked ours. **[Read its report](skeptic/step6/report.md).**
+
+- **Losing to SPY is solid.** It tried 80 versions of the rule, with two to five lower closes and holds of 1 to 20 days. After costs, none beat holding.
+- **Beating random days is real over the whole period, but faded.** The rule beat 98.7% of random versions in the first half and 81.7% in the second. If the test started in 2013, dips would have shown no edge at all.
+- **The bar is easy to miss.** Holding six days instead of five scores 97.2%, and three days scores 84.6%.
+- **"Three in a row" may not be special.** Against random days that also followed a three-day fall, in any order, the rule beat only 82.5%.
+
+**Fixed since the report:** it lists eleven ways to break the test that `check_dip.py` missed. The checks now catch all eleven, and the saved `attack_results.txt` is from a rerun after that fix, so it says FAIL for every one. This page also words two claims more carefully than the version it read.
+
+**Check it without reading the code**
+
+- Run `check_dip.py`. It includes an eleven-day example you can redo on paper.
+- Break it on purpose: in `dip.py`, change `quoted.diff()` to `quoted.diff(-1)`. That compares each close with the next day's instead of the day before's, so the rule knows tomorrow's close before it buys. `dip.py` will show about $624 instead of $262, and `check_dip.py` should say FAIL. Then change it back.
+
+**What this does not prove**
+
+- It is one fund over one stretch of history, and mostly a rising one.
+- Much of the edge comes from the 1990s, and we have no second source to check those opening prices.
+- Cash earns nothing here. In real life it would earn some interest, which would help the rule against holding but not against random days, because both sit in cash equally long.
+- Taxes are left out, and this rule would owe them every year.
+- This is the third rule we have tried. The more we try, the likelier one looks good by luck.

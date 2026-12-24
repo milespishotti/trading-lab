@@ -49,6 +49,13 @@ SECTOR_DATA = DATA / "sectors"   # a separate folder, because these go back furt
 TOP = 3                          # how many funds to own at once
 LOOKBACK_MONTHS = 12             # rank them by how much they rose over this many months
 
+# Step 6: buy the dip. The full rule is written out in RULES.md.
+DIP_START = "1993-01-01"      # SPY itself began on January 29, 1993
+DIP_DATA = DATA / "long"      # a separate folder, because this goes back further still
+DOWN_DAYS = 3                 # buy after this many lower closes in a row
+HOLD_DAYS = 5                 # sell this many trading days after buying
+RANDOM_TRIES = 10_000         # how many random versions to compare the rule with
+
 # Step 5: paper trading, which is practice money only.
 SPARE_CASH = 0.01         # keep 1% back, because the opening price is not known in advance
 BIGGEST_BUY = 0.40        # refuse to buy more than this share of the account in one order
