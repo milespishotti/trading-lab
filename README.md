@@ -21,6 +21,8 @@ py chart.py
 py check.py
 ```
 
+If `py` isn't recognized, use `python` instead. Command Prompt (`cmd`) works as well as PowerShell.
+
 The prices land in `data` (they open in Excel) and the pictures in `charts`. Prices are not saved to GitHub because you can download them again at any time.
 
 ## What each file does
@@ -34,7 +36,7 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 
 ## How to trust it without reading every line
 
-- **Run `check.py`.** It looks for blank values, repeated or missing days, and impossible prices. It also tries to compare the last 90 days with Nasdaq's own figures. `SKIP` means Nasdaq didn't answer, so that comparison did not happen.
+- **Run `check.py`.** It looks for blank values, repeated or missing days, and impossible prices. It can't tell you whether Yahoo's prices are right, only whether they look sane.
 - **Check one number yourself.** Pick a date in `data/LMT.csv` and compare `close` with the price history on another finance site.
 - **Break it on purpose.** Change one `low` price in a CSV to 99999 and run `check.py`. It should say FAIL. Run `download.py` to repair the file.
 
