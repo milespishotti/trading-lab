@@ -48,3 +48,9 @@ SECTOR_START = "2006-05-01"      # the month ITA, the youngest of the ten, began
 SECTOR_DATA = DATA / "sectors"   # a separate folder, because these go back further
 TOP = 3                          # how many funds to own at once
 LOOKBACK_MONTHS = 12             # rank them by how much they rose over this many months
+
+# Step 5: paper trading, which is practice money only.
+SPARE_CASH = 0.01         # keep 1% back, because the opening price is not known in advance
+BIGGEST_BUY = 0.40        # refuse to buy more than this share of the account in one order
+PRETEND_MONEY = 100_000   # what practice mode pretends to have when there are no Alpaca keys
+LOG = ROOT / "log" / "log.csv"
