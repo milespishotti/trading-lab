@@ -23,3 +23,10 @@ FIRST_REAL_DAY = {"RKLB": "2021-08-25"}
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 CHARTS = ROOT / "charts"
+
+# Step 2: the trading rule being tested.
+AVERAGE_DAYS = 200  # hold a stock while it closes above its average of this many days
+COST = 0.001        # lost on every buy and every sell (0.001 = 0.1%, or $1 per $1,000)
+
+# How far each of these has to fall from its high before backtest.py calls it a crash.
+CRASH = {"SPY": 0.10, "NVDA": 0.30}
