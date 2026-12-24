@@ -1,0 +1,345 @@
+Attack test, step 6. Money figures are what $100 became. Prices to 2026-12-23.
+
+==============================================================================
+0. CHECKS OF THIS SCRIPT
+==============================================================================
+My trade finder agrees with dip.py: True; with the blind script: True
+My money sum agrees with dip.py: True
+Random days, small example worked by hand: 6 possible pairs, all found, about equally often: True
+Fresh start, worked by hand: True
+
+==============================================================================
+1. README NUMBERS AGAINST THE BLIND SCRIPT
+==============================================================================
+  rule after costs $       README **$262**   blind  262.3400  match
+  rule before costs $      README $609       blind  609.1500  match
+  rule worst drop %        README -35%       blind   34.8700  match
+  SPY after costs $        README **$2,990** blind 2990.0700  match
+  SPY before costs $       README $2,993     blind 2993.0600  match
+  SPY worst drop %         README -55%       blind   55.1900  match
+  average trade %          README 0.46%      blind    0.4612  match
+  any five days %          README 0.23%      blind    0.2265  match
+  trades                   README 421        blind  421.0000  match
+  time owned %             README 25%        blind   24.6800  match
+  Exact numbers that do not match: 0 of 10
+  Random numbers cannot match exactly. Middle after costs: README $100, blind $99.35. Before: $232, blind $230.70.
+  Random versions beaten: README 98.9%, blind 98.70% (6 days apart, which is how dip.py does it)
+  Costs took 57% of the final money before costs
+  'Missed most of the climb', before costs: SPY multiplied by 29.9, the rule by 6.1.
+    In percent-growth terms (logarithms) the rule caught 53% of SPY's climb while owning it 25% of the time.
+    While the rule sat in cash, SPY multiplied by 4.9. In dollars of profit it caught 18%.
+    Growth given up to costs is 25% of SPY's climb; growth missed in cash is 47%
+
+==============================================================================
+2. HOW SURE IS THE 98.9%?
+==============================================================================
+Same test repeated with 30 different random seeds, 10,000 versions each
+  6 days apart (cannot rebuy on the day it sells, like the rule)
+    beaten: all 300000 together 98.84%; single seeds 98.67% to 99.00%; seeds under 98.3%: 0 of 30
+    middle version after costs $99.59, before costs $231.25
+  5 days apart (may rebuy at the same open it sells)
+    beaten: all 300000 together 98.88%; single seeds 98.61% to 99.08%; seeds under 98.3%: 0 of 30
+    middle version after costs $99.48, before costs $230.99
+  To clear the bar the rule needed $246. It made $262, so its cushion is 6.2% of the money,
+    or 0.0152% per trade. The bar for four rules tried (98.75%) would need $259.
+Another way: is the average gain after a dip really higher?
+  after a dip 0.461%, any five days 0.226%, difference 0.235%, uncertainty (standard error) 0.121%, ratio 1.94
+  swings of one trade (standard deviation): after a dip 2.48%, any five days 2.35%
+  re-drawing the rule's own 421 trades 20,000 times: average trade 95% range 0.22% to 0.70%
+    that is 1.0 to 3.1 times any five days; it grew faster than average days in 97.2% of re-draws
+
+==============================================================================
+3. ARE RANDOM DAYS A FAIR OPPONENT?
+==============================================================================
+Do dips come in rough times? Typical daily swing in the 20 days before buying 0.99%, before any day 1.00%
+  opponent                                              middle $    beaten
+  any random days (the README's)                             100     98.7%   clears 98.3 (10000 versions)
+  whole pattern slid, every possible distance                100     98.8%   clears 98.3 (8524 versions)
+    same, leaving out slides of 5 days or less               100     98.8%   clears 98.3 (8514 versions)
+    same, only slides of 6 to 250 days                        91     98.0%   BELOW 98.3 (490 versions)
+  random days in the same year                                79     99.7%   clears 98.3 (10000 versions)
+  random days in the same quarter                             69     99.9%   clears 98.3 (5000 versions)
+  Below, days are picked walking forward, so the count varies a little and is scaled to 421 trades
+  any random days (should agree with the first line)          99     98.7%   clears 98.3 (5000 versions, 421 trades on average)
+  random days that were just as jumpy (ten groups)           100     98.9%   clears 98.3 (5000 versions, 420 trades on average)
+  same jumpiness (three groups) and same decade               94     99.2%   clears 98.3 (5000 versions, 421 trades on average)
+  random days after SPY fell over three days                 173     82.5%   BELOW 98.3 (5000 versions, 421 trades on average)
+  DISCARDED: picking the last group's days all at once gives a middle of $416 and 13.7% beaten. That is my own
+    first version, and it peeks: avoiding overlaps favours short falls, which are the ones that soon bounced.
+  average five-day gain, overlaps allowed: after three lower closes 0.65% (744 days); after any three-day fall that was not three in a row 0.33% (2894 days); all other days 0.10% (4887 days)
+
+==============================================================================
+4. OTHER SETTINGS: 2 to 5 lower closes, held 1 to 20 days (after costs)
+==============================================================================
+Rule, what $100 became (holding SPY made $2990)
+  held    2 lower  3 lower  4 lower  5 lower
+     1         44       42      198       90
+     2         58      118      152      127
+     3        140      101      273      113
+     4        131      207      339      123
+     5        403      262      471      126
+     6        437      278      496      115
+     7        409      302      477      109
+     8        534      362      455      117
+     9        600      254      437      117
+    10        477      382      428      115
+    11        520      318      433      100
+    12        427      261      472       91
+    13        771      398      406      108
+    14        984      393      464      124
+    15       1221      463      570      134
+    16       1339      421      878      146
+    17       1507      614      897      144
+    18       1117      714      934      170
+    19       1404      639     1091      189
+    20       1121      605      918      214
+Rule before costs, $
+  held    2 lower  3 lower  4 lower  5 lower
+     1        488      122      302      106
+     2        483      307      225      146
+     3        930      256      397      130
+     4        731      503      492      142
+     5       1939      609      680      145
+     6       1826      631      716      132
+     7       1535      665      683      124
+     8       1841      770      647      134
+     9       1934      519      615      133
+    10       1410      757      599      131
+    11       1435      613      602      114
+    12       1100      491      655      104
+    13       1910      739      557      122
+    14       2357      700      634      140
+    15       2792      818      777      152
+    16       2945      730     1186      165
+    17       3195     1053     1209      162
+    18       2275     1212     1256      192
+    19       2809     1075     1461      214
+    20       2176      998     1223      241
+Percent of 5,000 random versions beaten (same number of trades and same hold; * clears 98.3)
+  held    2 lower  3 lower  4 lower  5 lower
+     1      99.8*    48.4    100.0*    60.0 
+     2      94.6     98.9*    99.8*    99.4*
+     3      98.8*    84.6    100.0*    88.7 
+     4      88.9     98.8*   100.0*    91.0 
+     5      99.7*    98.9*   100.0*    88.7 
+     6      99.0*    97.2    100.0*    70.4 
+     7      96.3     95.9    100.0*    55.7 
+     8      97.2     96.9    100.0*    63.5 
+     9      96.5     79.0     99.9*    58.2 
+    10      86.3     92.7     99.9*    50.6 
+    11      83.8     78.6     99.8*    27.3 
+    12      63.6     58.1     99.8*    15.7 
+    13      92.3     79.9     99.0*    31.8 
+    14      96.0     77.5     99.3*    46.4 
+    15      97.8     80.5     99.8*    56.5 
+    16      98.1     69.0    100.0*    64.2 
+    17      98.9*    86.3    100.0*    56.5 
+    18      91.3     89.7    100.0*    75.9 
+    19      95.9     80.5    100.0*    81.8 
+    20      85.9     74.0     99.9*    90.2 
+Number of trades
+  held    2 lower  3 lower  4 lower  5 lower
+     1       1199      534      210       79
+     2       1061      477      195       72
+     3        947      464      188       70
+     4        859      443      186       70
+     5        785      421      184       70
+     6        714      409      184       69
+     7        661      394      180       66
+     8        618      377      176       66
+     9        585      357      171       66
+    10        542      342      168       66
+    11        507      328      165       66
+    12        474      316      164       64
+    13        454      309      158       64
+    14        437      289      156       63
+    15        414      284      155       61
+    16        394      275      150       61
+    17        376      270      149       61
+    18        356      264      148       61
+    19        347      260      146       61
+    20        332      250      143       60
+Of 80 settings: beat holding SPY after costs 0, before costs 1; ended above $100 after costs 75
+  beat the middle random version 75; clear 95% 39; clear 98.3% 29 (luck alone would give about 1.4)
+  settings that clear 98.3%: 2 lower/1 days (99.8), 2 lower/3 days (98.8), 2 lower/5 days (99.7), 2 lower/6 days (99.0), 2 lower/17 days (98.9), 3 lower/2 days (98.9), 3 lower/4 days (98.8), 3 lower/5 days (98.9), 4 lower/1 days (100.0), 4 lower/2 days (99.8), 4 lower/3 days (100.0), 4 lower/4 days (100.0), 4 lower/5 days (100.0), 4 lower/6 days (100.0), 4 lower/7 days (100.0), 4 lower/8 days (100.0), 4 lower/9 days (99.9), 4 lower/10 days (99.9), 4 lower/11 days (99.8), 4 lower/12 days (99.8), 4 lower/13 days (99.0), 4 lower/14 days (99.3), 4 lower/15 days (99.8), 4 lower/16 days (100.0), 4 lower/17 days (100.0), 4 lower/18 days (100.0), 4 lower/19 days (100.0), 4 lower/20 days (99.9), 5 lower/2 days (99.4)
+  2 lower closes: clear 98.3% at 5 of 20 holds, beat the middle at 20, average 93%
+  3 lower closes: clear 98.3% at 3 of 20 holds, beat the middle at 19, average 83%
+  4 lower closes: clear 98.3% at 20 of 20 holds, beat the middle at 20, average 100%
+  5 lower closes: clear 98.3% at 1 of 20 holds, beat the middle at 16, average 64%
+  one step away from the rule: 3 lower/4 days $207, 98.8%; 3 lower/6 days $278, 97.2%; 2 lower/5 days $403, 99.7%; 4 lower/5 days $471, 100.0%
+  most money: 2 lower/17 days, $1507
+
+==============================================================================
+5. OTHER READINGS OF THE RULE (after costs, 30,000 random versions each)
+==============================================================================
+                                                             trades  rule $   beaten
+  as written                                                    421     262    98.9%  clears 98.3
+  fresh start: all three lower closes after the sale            394     269    99.2%  clears 98.3
+  fresh start, and the close before them too                    377     250    98.8%  clears 98.3
+  'lower' counts dividends                                      413     230    97.6%  BELOW 98.3
+  buy and sell at the next close, not the next open             421     257    98.6%  clears 98.3
+  everything one trading day late                               421     256    98.7%  clears 98.3
+  everything two trading days late                              421     244    98.3%  clears 98.3
+
+==============================================================================
+6. COSTS AND INTEREST
+==============================================================================
+Costs do not change the 98.9%: both sides pay the same number of times.
+  cost 0.000% per buy or sell: rule $ 609, holding SPY $2993
+  cost 0.025% per buy or sell: rule $ 494, holding SPY $2992
+  cost 0.050% per buy or sell: rule $ 400, holding SPY $2992
+  cost 0.075% per buy or sell: rule $ 324, holding SPY $2991
+  cost 0.100% per buy or sell: rule $ 262, holding SPY $2990
+  cost 0.125% per buy or sell: rule $ 212, holding SPY $2989
+  cost 0.150% per buy or sell: rule $ 172, holding SPY $2989
+  cost 0.175% per buy or sell: rule $ 139, holding SPY $2988
+  cost 0.200% per buy or sell: rule $ 113, holding SPY $2987
+  break-even: the rule only returns $100 at 0.214% per buy or sell
+  the middle random version breaks even at 0.099%
+Interest on cash. ASSUMPTION: one flat rate for all 33.9 years. Real rates moved a lot, and I had no data on them.
+  0% a year: rule $  262, middle random version $  99, percent beaten unchanged
+  1% a year: rule $  338, middle random version $ 128, percent beaten unchanged
+  2% a year: rule $  435, middle random version $ 165, percent beaten unchanged
+  3% a year: rule $  557, middle random version $ 211, percent beaten unchanged
+  4% a year: rule $  713, middle random version $ 270, percent beaten unchanged
+  5% a year: rule $  910, middle random version $ 345, percent beaten unchanged
+  rate needed to match holding SPY: 10.0% a year after costs, 6.4% before costs
+  the rule's own growth was 2.9% a year, so cash at that rate all along would have tied it
+
+==============================================================================
+7. DATES AND BIGGEST TRADES (after costs)
+==============================================================================
+Halves and decades
+                                n   rule $   hold $ random $   beaten  dip avg any avg
+  first half, to 2010-01-08   220      183      346       89    98.7%    0.50%   0.18%
+  second half                 201      143      859      112    81.7%    0.41%   0.28%
+  1993-1999                    87      169      373      117    98.5%    0.82%   0.40%
+  2000-2009                   132      107       89       75    88.7%    0.28%   0.03%
+  2010-2019                   114      114      349      106    66.5%    0.34%   0.27%
+  2020-2026                    88      127      250      106    81.5%    0.52%   0.29%
+Starting later, all ending 2026-12-23
+                                n   rule $   hold $ random $   beaten  dip avg any avg
+  from 1994                   410      247     2815      100    98.2%    0.45%   0.23%
+  from 1995                   396      252     2795      104    98.4%    0.47%   0.23%
+  from 1996                   385      229     2034       98    97.8%    0.45%   0.22%
+  from 1997                   373      201     1646       94    96.2%    0.42%   0.21%
+  from 1998                   361      174     1239       91    94.0%    0.39%   0.20%
+  from 1999                   350      162      965       87    93.2%    0.37%   0.19%
+  from 2000                   334      155      794       87    92.8%    0.37%   0.18%
+  from 2001                   317      168      883       90    94.1%    0.40%   0.20%
+  from 2002                   301      146     1000       94    88.1%    0.36%   0.21%
+  from 2003                   284      127     1275      103    72.1%    0.32%   0.23%
+  from 2004                   275      136      997      100    81.4%    0.35%   0.22%
+  from 2005                   263      139      900      100    83.5%    0.36%   0.23%
+  from 2006                   251      141      858      101    85.0%    0.37%   0.23%
+  from 2007                   241      143      742      100    85.4%    0.39%   0.23%
+  from 2008                   229      137      707      101    81.7%    0.37%   0.24%
+  from 2009                   214      156     1119      115    84.7%    0.44%   0.29%
+  from 2010                   202      146      880      111    82.8%    0.42%   0.28%
+  from 2011                   190      138      765      111    78.6%    0.40%   0.28%
+  from 2012                   174      125      743      112    67.7%    0.36%   0.29%
+  from 2013                   160      106      640      110    44.9%    0.27%   0.28%
+  from 2014                   151      105      495      107    47.1%    0.27%   0.27%
+  from 2015                   142      106      433      107    48.4%    0.28%   0.27%
+  from 2016                   130      115      437      109    59.8%    0.35%   0.29%
+  from 2017                   122      113      381      108    59.1%    0.35%   0.29%
+  from 2018                   112      111      314      105    58.2%    0.34%   0.28%
+  from 2019                    96      127      335      110    74.6%    0.49%   0.32%
+  from 2020                    88      127      250      106    81.5%    0.52%   0.29%
+  from 2021                    79      140      212      105    96.1%    0.66%   0.27%
+  from 2022                    70      118      165      100    84.8%    0.48%   0.22%
+  of 29 start years: beat holding 0, beat the middle random version 26, clear 98.3% 1
+  the 2013 start is the weakest one, chosen after seeing this table
+Ending earlier, all starting 1993
+                                n   rule $   hold $ random $   beaten  dip avg any avg
+  to the end of 1998           71      162      309      114    99.5%    0.90%   0.40%
+  to the end of 1999           87      169      373      117    98.5%    0.82%   0.40%
+  to the end of 2000          104      156      336      111    95.8%    0.65%   0.33%
+  to the end of 2001          120      180      297      106    99.4%    0.71%   0.27%
+  to the end of 2002          137      206      233       96   100.0%    0.76%   0.20%
+  to the end of 2003          146      193      298      100    99.4%    0.68%   0.23%
+  to the end of 2004          158      189      330      100    99.3%    0.63%   0.23%
+  to the end of 2005          170      186      346       99    99.2%    0.59%   0.22%
+  to the end of 2006          181      185      401      100    99.0%    0.56%   0.22%
+  to the end of 2007          192      192      422       99    99.4%    0.56%   0.22%
+  to the end of 2008          207      168      266       85    98.8%    0.48%   0.15%
+  to the end of 2009          219      180      337       88    98.6%    0.50%   0.18%
+  to the end of 2010          231      190      387       90    98.9%    0.51%   0.18%
+  to the end of 2011          247      209      395       86    99.5%    0.53%   0.18%
+  to the end of 2012          261      241      458       88    99.8%    0.57%   0.18%
+  to the end of 2013          270      249      606       93    99.7%    0.57%   0.20%
+  to the end of 2014          279      248      687       94    99.8%    0.55%   0.21%
+  to the end of 2015          291      227      696       92    99.3%    0.51%   0.20%
+  to the end of 2016          299      231      779       91    99.4%    0.51%   0.20%
+  to the end of 2017          309      237      948       95    99.5%    0.51%   0.21%
+  to the end of 2018          325      207      905       92    98.7%    0.45%   0.19%
+  to the end of 2019          333      206     1188       94    98.3%    0.44%   0.21%
+  to the end of 2020          342      187     1405       96    95.6%    0.41%   0.22%
+  to the end of 2021          351      221     1809       99    97.7%    0.46%   0.23%
+  to the end of 2022          371      235     1480       92    98.7%    0.46%   0.21%
+  to the end of 2023          385      273     1868       96    99.6%    0.49%   0.22%
+  to the end of 2024          395      289     2332       98    99.5%    0.50%   0.23%
+  to the end of 2025          406      270     2746      101    99.1%    0.48%   0.23%
+  of 28 end years: beat holding 0, beat the middle random version 28, clear 98.3% 24
+Is the edge from a few trades?
+  leave out                            rule $       beaten, full beaten, random also loses its
+  best 0                                  262              98.9%              98.9%
+  best 1                                  243              98.2%              99.1%
+  best 2                                  227              97.3%              99.2%
+  best 3                                  213              95.8%              99.2%
+  best 5                                  189              92.7%              99.3%
+  best 10                                 147              80.0%              99.3%
+  best 20                                  95              43.0%              99.1%
+  worst 1                                 305              99.6%              99.1%
+  worst 3                                 373              99.9%              99.2%
+  worst 5                                 430             100.0%              99.3%
+  worst 10                                570             100.0%              99.3%
+  Leaving out one calendar year, for both sides
+    percent beaten: lowest 96.1 without 2002, 96.3 without 2001, 96.8 without 2012, 97.2 without 2023, 97.4 without 2021
+    of 34 years, left-out results that stay above 98.3%: 21
+    the rule did better than average days in 20 of 34 years
+
+==============================================================================
+8. CHEATING
+==============================================================================
+Whole run() with every price from a date onward replaced by nonsense, 116 dates: the past moved in 0
+Same, with the future deleted instead: the past differed in 0
+
+Broken copies of the code, each run through a copy of check_dip.py. $ and drop as dip.py printed them.
+  what was broken                                     check after befor   drop beaten  first check that failed
+  no change (control)                                 PASS    262   609 -34.9%  98.9%  -
+  no change, prices end while a trade is open         PASS    263   610 -34.9%  99.0%  -
+      checks skipped: 0
+  PEEK README's example, diff(-1)                     FAIL    624  1953 -27.6% 100.0%  buys and sells on the right days
+  PEEK buys at the open of the third lower day        FAIL     19    45 -83.9%   0.0%  buys and sells on the right days
+  PEEK run() finds trades with tomorrow's close       FAIL     16    37 -85.7%   0.0%  all 421 trades match a second way of finding them
+  PEEK run() drops trades that lost                   FAIL    987  2184 -18.9% 100.0%  all 397 trades match a second way of finding them
+  PEEK run() buys at the day's low-side price         FAIL    286   665 -34.0%  99.4%  changing future prices does not change past decision
+  PEEK only in the no-cost run                        FAIL    262    37 -34.9%   0.0%  every day's value matches a second way of adding it 
+  PEEK README's example, only in the no-cost run      FAIL    262  1953 -34.9% 100.0%  every day's value matches a second way of adding it 
+  COST none on sales                                  FAIL    400   609 -32.0%  98.9%  $100 becomes $236.20 after costs (got $291.60)
+  COST rule pays half, inside run()                   FAIL    400   609 -31.9%  98.9%  changing future prices does not change past decision
+  COST same, prices end while a trade is open         FAIL    400   610 -31.9%  99.0%  changing future prices does not change past decision
+      checks skipped: 0
+  COST SPY pays ten times, inside run()               FAIL    262   609 -34.9%  98.9%  holding SPY equals last price divided by first price
+  RANDOM pays double costs                            FAIL    262   609 -34.9%  98.9%  all 10,000 random versions match a second way, with 
+  RANDOM pays to buy but not to sell                  FAIL    262   609 -34.9%  98.9%  all 10,000 random versions match a second way, with 
+  RANDOM pays double costs inside run()               FAIL    262   609 -34.9%  98.9%  all 10,000 random versions match a second way, with 
+  RANDOM pays 0.004% extra, except the first          FAIL    262   609 -34.9%  98.9%  all 10,000 random versions match a second way, with 
+  RANDOM makes half as many trades, in run()          FAIL    262   609 -34.9% 100.0%  all 10,000 random versions match a second way, with 
+  RANDOM each result is a blend of two versions       FAIL    262   609 -34.9% 100.0%  all 10,000 random versions match a second way, with 
+  RANDOM only 200 different versions, repeated        FAIL    262   609 -34.9% 100.0%  all 10,000 random versions match a second way, with 
+  RANDOM may overlap itself, except the first         FAIL    262   609 -34.9%  97.9%  all 10,000 random versions match a second way, with 
+  RANDOM never buys in 1995-1999, except the first    FAIL    262   609 -34.9%  99.7%  all 10,000 random versions match a second way, with 
+  RANDOM same draw every time                         FAIL    262   609 -34.9% 100.0%  all 10,000 random versions match a second way, with 
+  RANDOM no-cost run pays costs anyway                FAIL    262   609 -34.9% 100.0%  all 10,000 random versions match a second way, with 
+  VALUE uses the day's better price (worst drop)      FAIL    262   609 -34.5%  98.9%  every day's value matches a second way of adding it 
+  VALUE uses tomorrow's close                         FAIL    262   609 -35.3%  98.9%  changing future prices does not change past decision
+  DATA nobody gets dividends                          FAIL    233   540 -36.4%  99.1%  prices match the downloaded file, with dividends cou
+  PRINT main() compares the rule's best day           FAIL    262   609 -34.9%  99.2%  the printed share beaten and average gains are right
+  PRINT main() average gain leaves out losses over 7% FAIL    262   609 -34.9%  98.9%  the printed share beaten and average gains are right
+      that one printed: Average gain per trade before costs: 0.543%
+  SETTING holds 4 days, not the 5 in RULES.md         FAIL    207   503 -32.3%  98.6%  settings.py matches the rule in RULES.md
+  SETTING cost 0.05%, not 0.1%                        FAIL    400   609 -31.9%  98.9%  settings.py matches the rule in RULES.md
+Missed 0 of 29 breaks:
+A trade is open at the close on 25% of days, which is how often the multiply-together check skips itself

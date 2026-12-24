@@ -1,0 +1,22 @@
+Hand-worked example and sampler checks: passed
+Changing future closes at 200 random cut-offs moved no earlier purchase
+Measured 1993-02-04 open to 2026-12-23 close: 8530 trading days, 33.88 years
+Trades: 421; still open at the end: 0; first bought 1993-02-18, last bought 2026-11-17
+
+BEFORE COSTS
+  rule: $100 -> $609.15; yearly 5.48%; worst drop -30.97%
+  hold: $100 -> $2993.06; yearly 10.55%; worst drop -55.19%
+  random, buys at least 5 days apart (MAIN): middle $229.32; 5th-95th percentile $113.77 to $460.41; rule beat 99.02%
+  random, buys at least 6 days apart (alternative): middle $230.70; 5th-95th percentile $115.59 to $463.71; rule beat 98.70%
+
+AFTER COSTS
+  rule: $100 -> $262.34; yearly 2.89%; worst drop -34.87%
+  hold: $100 -> $2990.07; yearly 10.55%; worst drop -55.19%
+  random, buys at least 5 days apart (MAIN): middle $98.76; 5th-95th percentile $49.00 to $198.28; rule beat 99.02%
+  random, buys at least 6 days apart (alternative): middle $99.35; 5th-95th percentile $49.78 to $199.70; rule beat 98.70%
+
+Average gain per trade before costs: 0.4612% (all 421); completed only 0.4612% (421)
+Average gain over any five trading days: 0.2265% (8525 windows)
+Trades that gained: 60.33%; any five days: 58.84%
+Standard error of the average trade: 0.1212%
+Share of trading days owning SPY at the close: 24.68% (2105 of 8530)

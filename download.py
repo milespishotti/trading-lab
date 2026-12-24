@@ -5,7 +5,8 @@ import urllib.request
 
 import pandas as pd
 
-from settings import BENCHMARK, DATA, FIRST_REAL_DAY, SECTOR_DATA, SECTOR_START, SECTORS, START, STOCKS
+from settings import (BENCHMARK, DATA, DIP_DATA, DIP_START, FIRST_REAL_DAY, SECTOR_DATA, SECTOR_START,
+                      SECTORS, START, STOCKS)
 
 NEW_YORK = "America/New_York"
 
@@ -49,6 +50,8 @@ def main():
     save_all(STOCKS, START, DATA)
     print("\nSector funds")
     save_all([BENCHMARK, *SECTORS], SECTOR_START, SECTOR_DATA)
+    print("\nSPY since it began")
+    save_all([BENCHMARK], DIP_START, DIP_DATA)
 
 
 if __name__ == "__main__":

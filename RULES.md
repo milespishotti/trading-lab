@@ -6,7 +6,7 @@ Each rule is written here before it is tested, so nobody can quietly adjust it u
 |---|---|---|---|
 | 1 | Own a stock while it closes above its 200-day average | Step 2 | Dropped. It lost to buy and hold on SPY and on six of eight stocks |
 | 2 | Ride the strongest: own the three sector funds that rose most in the past year | Step 4 | A tie. $690 against $683 for SPY, which luck easily explains. Its worst drop was smaller, 46% against 55% |
-| 3 | Buy the dip: buy SPY after three lower closes in a row, sell five trading days later | Step 6 | Not tested yet |
+| 3 | Buy the dip: buy SPY after three lower closes in a row, sell five trading days later | Step 6 | Lost badly to holding SPY, $262 against $2,990. It did beat 98.9% of random versions, just over the 98.3% bar, but that pass is fragile |
 
 ## Rule 2: ride the strongest
 
