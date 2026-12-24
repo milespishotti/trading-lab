@@ -1,4 +1,4 @@
-"""Step 1c: check the downloaded prices, for signs that something is wrong."""
+"""Step 1c: check the downloaded prices for signs that something is wrong."""
 import sys
 
 import pandas as pd
