@@ -1,0 +1,242 @@
+Attack test. Money figures are what $100 became.
+
+==============================================================================
+1. README TABLE AGAINST THE BLIND SCRIPT
+==============================================================================
+         rule $ (R / B)    hold $ (R / B)   drops % (R / B)  trades (R/B)
+SPY       248 /  247.57     402 /  402.33 -24 -34 / -24 -34     62 / 62
+LMT        93 /   92.61     347 /  346.56 -50 -37 / -50 -37    113 / 113
+NOC       174 /  173.68     309 /  309.46 -37 -38 / -37 -38     73 / 73
+RTX       179 /  179.35     417 /  416.97 -34 -52 / -34 -52    113 / 113
+RKLB      749 /  749.49    1324 / 1324.19 -59 -70 / -59 -70     32 / 32
+NVDA    10875 /10875.49    8634 / 8633.61 -49 -66 / -49 -66     34 / 34
+MSFT      644 /  643.70     902 /  901.71 -26 -37 / -26 -37     71 / 71
+PLTR     1100 / 1099.67     990 /  990.09 -48 -79 / -48 -79     29 / 29
+R = README, B = blind. Cells that do not match after rounding: 0 of 48
+Largest gap, backtest.py against blind, unrounded: money 8.7e-15, worst drop 1.8e-15
+
+==============================================================================
+2. OTHER SETTINGS (rule dollars as a % of buy-and-hold dollars; over 100 = rule won)
+==============================================================================
+                            SPY    LMT    NOC    RTX   RKLB   NVDA   MSFT   PLTR  rule lost on
+Trading cost, 200-day average
+  cost 0.00%                 65     30     60     48     58    130     77    114  6 of 8; smaller worst drop on 7
+  cost 0.05%                 63     28     58     45     57    128     74    113  6 of 8; smaller worst drop on 7
+  cost 0.10%                 62     27     56     43     57    126     71    111  6 of 8; smaller worst drop on 7
+  cost 0.20%                 58     24     52     38     55    122     67    108  6 of 8; smaller worst drop on 6
+  cost 0.50%                 48     17     42     27     50    110     54     99  7 of 8; smaller worst drop on 6
+Length of average, each test starting as soon as its own average exists
+  20 days                    36     46     29     38    189      7     11     30  7 of 8; smaller worst drop on 6
+  50 days                    45     51     39     33    200     18     21     21  7 of 8; smaller worst drop on 7
+  100 days                   58     47     37     40     72     51     36     31  8 of 8; smaller worst drop on 6
+  150 days                   59     41     51     35     95     72     55     74  8 of 8; smaller worst drop on 7
+  180 days                   56     38     54     34     59    108     59    108  6 of 8; smaller worst drop on 6
+  190 days                   61     32     58     39     70    120     68    108  6 of 8; smaller worst drop on 7
+  200 days                   62     27     56     43     57    126     71    111  6 of 8; smaller worst drop on 7
+  210 days                   63     28     63     41     50     96     71    105  7 of 8; smaller worst drop on 7
+  220 days                   65     27     58     43     50    119     64    127  6 of 8; smaller worst drop on 7
+  250 days                   56     28     46     40     62    127     67    129  6 of 8; smaller worst drop on 6
+  300 days                   65     24     31     46     38    123     59    113  6 of 8; smaller worst drop on 5
+Length of average, all starting on the 200-day test's start date
+  20 days                    42     47     32     41     82     10     14     24  8 of 8; smaller worst drop on 6
+  50 days                    50     48     40     36     73     18     23     19  8 of 8; smaller worst drop on 7
+  100 days                   60     46     38     41     30     51     37     34  8 of 8; smaller worst drop on 6
+  150 days                   59     41     51     36     50     72     55     82  8 of 8; smaller worst drop on 7
+  180 days                   56     38     54     34     51    108     59    101  6 of 8; smaller worst drop on 6
+  190 days                   61     32     58     39     66    120     68    101  6 of 8; smaller worst drop on 7
+  200 days                   62     27     56     43     57    126     71    111  6 of 8; smaller worst drop on 7
+Average worked out from dividend-adjusted closes
+  200 days                   64     22     61     42     57    125     69    111  6 of 8; smaller worst drop on 7
+
+Dollar results for NVDA and PLTR by average length (own start): rule / hold
+   50 days   NVDA    3286 /   18083    PLTR    174 /    813
+  100 days   NVDA    6523 /   12715    PLTR    244 /    777
+  150 days   NVDA    7060 /    9752    PLTR    731 /    988
+  200 days   NVDA   10875 /    8634    PLTR   1100 /    990
+  250 days   NVDA    6950 /    5467    PLTR    988 /    768
+  300 days   NVDA    6896 /    5595    PLTR   1198 /   1064
+
+All average lengths from 50 to 300 in steps of 5 (51 lengths, own start)
+  SPY   rule won at  0 of 51; smaller worst drop at 51 of 51; won at: none
+  LMT   rule won at  0 of 51; smaller worst drop at  8 of 51; won at: none
+  NOC   rule won at  0 of 51; smaller worst drop at 19 of 51; won at: none
+  RTX   rule won at  0 of 51; smaller worst drop at 51 of 51; won at: none
+  RKLB  rule won at  9 of 51; smaller worst drop at 39 of 51; won at: 50, 55, 60, 65, 85, 90, 155, 160, 165
+  NVDA  rule won at 24 of 51; smaller worst drop at 51 of 51; won at: 175, 180, 185, 190, 195, 200, 205, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300
+  MSFT  rule won at  0 of 51; smaller worst drop at 50 of 51; won at: none
+  PLTR  rule won at 27 of 51; smaller worst drop at 51 of 51; won at: 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300
+
+==============================================================================
+3. OTHER START AND END DATES (200-day average, 0.1% cost)
+==============================================================================
+Every start and end 21 trading days apart, at least 252 trading days long
+  SPY   rule won  139 of 6215 windows ( 2%); other starts, same end:   0 of 110; same start, other ends:   1 of 111
+  LMT   rule won  138 of 6215 windows ( 2%); other starts, same end:   0 of 110; same start, other ends:   0 of 111
+  NOC   rule won  620 of 6215 windows (10%); other starts, same end:   0 of 110; same start, other ends:  23 of 111
+  RTX   rule won  617 of 6215 windows (10%); other starts, same end:   0 of 110; same start, other ends:   1 of 111
+  RKLB  rule won   98 of  989 windows (10%); other starts, same end:  20 of  43; same start, other ends:   0 of  44
+  NVDA  rule won 2511 of 6215 windows (40%); other starts, same end:  74 of 110; same start, other ends:  79 of 111
+  MSFT  rule won 1045 of 6215 windows (17%); other starts, same end:   0 of 110; same start, other ends:   7 of 111
+  PLTR  rule won  562 of 1539 windows (37%); other starts, same end:   7 of  54; same start, other ends:  55 of  55
+
+Ending every test early
+  end 2025-12-31: rule lost on 7 of 8; NVDA 10702 / 11390; PLTR 1022 / 847; SPY 239 / 369
+  end 2026-10-06: rule lost on 7 of 8; NVDA 13024 / 14645; PLTR 1072 / 915; SPY 267 / 425
+  end 2026-12-23: rule lost on 6 of 8; NVDA 10875 / 8634; PLTR 1100 / 990; SPY 248 / 402
+  NVDA: rule ahead on 65% of days; last change of leader 2026-11-10; ahead on 2026-10-06: False
+  PLTR: rule ahead on 91% of days; last change of leader 2022-01-06; ahead on 2026-10-06: True
+
+==============================================================================
+4. LUCK: THE SAME BUY-AND-SELL PATTERN SLID TO OTHER DATES
+==============================================================================
+Every slide of 21+ days is tried; days pushed off the end wrap to the start.
+'better' = share of slides that ended with at least as much money as the real rule.
+'win' = share of slides that beat buy and hold.
+'gentler' = share of slides whose worst drop was no bigger than the real rule's.
+  SPY   2519 slides: better  87%, win   3%, typical slide $   289 (rule $   248), gentler   5%, any smaller drop than holding  73%
+  LMT   2519 slides: better  99%, win   6%, typical slide $   180 (rule $    93), gentler  98%, any smaller drop than holding  43%
+  NOC   2519 slides: better  55%, win   8%, typical slide $   182 (rule $   174), gentler  49%, any smaller drop than holding  61%
+  RTX   2519 slides: better  87%, win   9%, typical slide $   252 (rule $   179), gentler  12%, any smaller drop than holding  38%
+  RKLB  1098 slides: better  24%, win  10%, typical slide $   380 (rule $   749), gentler  38%, any smaller drop than holding  93%
+  NVDA  2519 slides: better   8%, win  13%, typical slide $  3055 (rule $ 10875), gentler   1%, any smaller drop than holding  71%
+  MSFT  2519 slides: better  19%, win   6%, typical slide $   522 (rule $   644), gentler   0%, any smaller drop than holding  48%
+  PLTR  1325 slides: better  15%, win  17%, typical slide $   376 (rule $  1100), gentler  14%, any smaller drop than holding  71%
+  Average number of wins out of 8 for a skill-free slide: 0.7 (real rule: 2)
+  Chance of 2 or more wins for skill-free slides, if stocks were independent: 16%
+
+A simpler rival: always keep a fixed share in the stock, the rest in cash,
+rebalanced daily, no cost, no interest. Share = how often the rule owned the stock.
+  SPY   share 82%: rival $   324, worst drop -28%;  rule $   248, worst drop -24%
+  LMT   share 59%: rival $   227, worst drop -23%;  rule $    93, worst drop -50%
+  NOC   share 62%: rival $   220, worst drop -25%;  rule $   174, worst drop -37%
+  RTX   share 76%: rival $   319, worst drop -42%;  rule $   179, worst drop -34%
+  RKLB  share 56%: rival $   597, worst drop -47%;  rule $   749, worst drop -59%
+  NVDA  share 80%: rival $  4418, worst drop -57%;  rule $ 10875, worst drop -49%
+  MSFT  share 80%: rival $   619, worst drop -30%;  rule $   644, worst drop -26%
+  PLTR  share 62%: rival $   539, worst drop -60%;  rule $  1100, worst drop -48%
+  SPY rival with the rule's own worst drop: 66% in SPY gives $262, worst drop -23.3%
+
+==============================================================================
+5. CRASHES
+==============================================================================
+SPY falls of 10% or more: high to low, then high to full recovery
+  2018-01-26 to 2018-02-08: rule  -10.1%, hold  -10.1%; by 2018-08-06: rule   -0.9%, hold  +0.2%
+  2018-09-20 to 2018-12-24: rule  -13.5%, hold  -19.3%; by 2019-04-12: rule   -9.8%, hold  +0.3%
+  2020-02-19 to 2020-03-23: rule  -19.3%, hold  -33.7%; by 2020-08-10: rule   -8.9%, hold  +0.2%
+  2022-01-03 to 2022-10-12: rule  -16.0%, hold  -24.5%; by 2023-12-13: rule  -11.4%, hold  +1.2%
+  2025-02-19 to 2025-04-08: rule  -10.3%, hold  -18.8%; by 2025-06-26: rule   -5.7%, hold  +0.4%
+  2026-10-06 to 2026-12-15: rule   -7.3%, hold  -11.6%; not recovered yet
+NVDA falls of 30% or more: high to low, then high to full recovery
+  2018-10-01 to 2018-12-24: rule  -16.4%, hold  -56.0%; by 2020-02-14: rule  +32.3%, hold  +0.6%
+  2020-02-19 to 2020-03-16: rule  -37.6%, hold  -37.6%; by 2020-05-11: rule   +2.8%, hold  +2.6%
+  2021-11-29 to 2022-10-14: rule  -43.4%, hold  -66.3%; by 2023-05-25: rule  +15.5%, hold +13.9%
+  2025-01-06 to 2025-04-04: rule  -31.9%, hold  -36.9%; by 2025-06-25: rule  -21.1%, hold  +3.3%
+  2026-10-06 to 2026-12-15: rule  -16.5%, hold  -50.1%; not recovered yet
+All eight stocks, falls of 20% or more
+  rule fell less (by over 1 point) in 28 of 40; of 33 that recovered, rule was behind (by over 1 point) at recovery in 16
+SPY trades around the 2020 crash (opening prices, dividend-adjusted)
+  2020-02-28 sell at   261.65
+  2020-03-03 buy  at   280.50
+  2020-03-04 sell at   277.44
+  2020-03-05 buy  at   276.41
+  2020-03-06 sell at   265.68
+  2020-05-28 buy  at   277.73
+  2020-06-12 sell at   281.00
+  2020-06-15 buy  at   271.69
+  2020-06-29 sell at   275.99
+  2020-06-30 buy  at   278.35
+What each SPY trip to cash did from the 2020 high to the recovery (rule against hold)
+  sold 2020-02-28, back 2020-03-03 (2 trading days): -6.7%
+  sold 2020-03-04, back 2020-03-05 (1 trading days): +0.4%
+  sold 2020-03-06, back 2020-05-28 (57 trading days): -4.3%
+  sold 2020-06-12, back 2020-06-15 (1 trading days): +3.4%
+  sold 2020-06-29, back 2020-06-30 (1 trading days): -0.8%
+  10 trades at 0.1%: -1.0%. All together: -9.1%
+NVDA trades from 2026-10-06 on
+  2026-11-03 sell at   207.63
+  2026-11-04 buy  at   203.18
+  2026-11-05 sell at   195.76
+  NVDA adjusted close: 238.86 on 2026-10-06, 119.22 on 2026-12-15, a fall of 50.1%
+  last sale 2026-11-05 at 195.76, after 36% of that fall (in dollars per share)
+
+==============================================================================
+6. WHERE THE MONEY WENT (is it 'sideways prices'?)
+==============================================================================
+The rule differs from holding only while in cash. Each trip to cash costs or saves
+money. Multiply every trip together and you get rule / hold exactly.
+Short trip = 10 trading days or fewer in cash.
+       trades rule/hold   short trips    long trips     costs   rebought
+                           (n) effect    (n) effect    effect     higher
+SPY        62       62% (21)      75% (10)      87%       94%    25 of 30
+LMT       113       27% (35)      50% (22)      60%       89%    54 of 57
+NOC        73       56% (24)      71% (12)      84%       93%    30 of 36
+RTX       113       43% (49)      47% ( 8)     102%       89%    47 of 57
+RKLB       32       57% (11)      66% ( 6)      88%       97%    13 of 16
+NVDA       34      126% (10)      64% ( 7)     204%       97%    12 of 16
+MSFT       71       71% (29)      70% ( 6)     109%       93%    25 of 35
+PLTR       29      111% (11)      53% ( 4)     214%       97%    13 of 15
+Below 100% = that part left the rule with less than holding.
+LMT with no trading cost at all: rule $104, hold $347
+
+Calendar years 2017 to 2026, all stocks together, grouped by how holding did
+  fell over 10%          13 stock-years: rule against hold: middle +13.2%, average +30.7%; behind in  1; trades a year 8.5
+  within 10% (sideways)  10 stock-years: rule against hold: middle  -5.4%, average  -8.6%; behind in 10; trades a year 12.1
+  rose 10 to 40%         22 stock-years: rule against hold: middle  -7.1%, average  -9.1%; behind in 16; trades a year 7.3
+  rose over 40%          24 stock-years: rule against hold: middle  -6.9%, average -11.8%; behind in 17; trades a year 4.8
+LMT year by year: hold / rule / trades / rule against hold
+  2017   +32% /  +32% /  0 /   +0%
+  2018   -16% /  -12% / 17 /   +6%
+  2019   +53% /  +25% /  3 /  -18%
+  2020    -6% /  -33% / 33 /  -28%
+  2021    +3% /  -11% /  4 /  -14%
+  2022   +40% /  +17% / 11 /  -17%
+  2023    -4% /  -17% / 19 /  -13%
+  2024   +10% /  +10% /  4 /   +0%
+  2025    +2% /   -1% /  5 /   -4%
+  2026   +31% /   -1% / 16 /  -24%
+  sideways years (2020, 2021, 2023, 2025) multiply to 52% of holding; the other years to 55%
+
+==============================================================================
+7. CAVEATS: INTEREST ON CASH, RISING MARKET, FIRST 200 DAYS
+==============================================================================
+Rule dollars as % of holding if idle cash earned a made-up steady yearly rate
+  0%: SPY 62  LMT 27  NOC 56  RTX 43  RKLB 57  NVDA 126  MSFT 71  PLTR 111  lost on 6 of 8
+  2%: SPY 64  LMT 29  NOC 61  RTX 45  RKLB 59  NVDA 131  MSFT 74  PLTR 116  lost on 6 of 8
+  4%: SPY 66  LMT 31  NOC 65  RTX 47  RKLB 61  NVDA 136  MSFT 77  PLTR 120  lost on 6 of 8
+Buy and hold ended above $100 on 8 of 8; smallest $309, largest $8634
+SPY: day 200 is 2016-10-17, first 200-day average is on 2016-10-17, test starts 2016-10-18
+$100 in each of the 8: rule $14062, hold $13325. Without NVDA: rule $3186, hold $4691
+
+==============================================================================
+8. CHEATING
+==============================================================================
+Random fake future prices, 25 cut-off days per stock: past moved in 0 of 200 runs
+
+Broken copies of backtest.py, each run through a copy of check_backtest.py
+  what was broken                        checks   failed lines
+  no change (control)                    PASS     -
+  README's: today's close, shift(0)      FAIL     future test, hand example, hand example sum
+  tomorrow's close, shift(-1)            FAIL     future test, hand example, hand example sum
+  average centred on the day             FAIL     future test
+  compares with whole-history average    FAIL     future test, hand example, hand example sum
+  knows if today closes above its open   FAIL     hand example, hand example sum
+  trades at the close it just used       FAIL     buy and hold
+  same, but not on the first day         PASS     -
+  peeks only from 2025 on                PASS     -
+  opens not dividend-adjusted            FAIL     buy and hold
+  cost charged on buys only              FAIL     hand example sum
+
+Rule dollars from those copies
+                                             SPY     LMT     NOC     RTX    RKLB    NVDA    MSFT    PLTR
+  no change (control)                        248      93     174     179     749   10875     644    1100
+  README's: today's close, shift(0)          479     552     568     772    1959   41228     981    3135
+  tomorrow's close, shift(-1)                654     957     982    1731    3496   56319    2963    7452
+  average centred on the day                  44      39      14      22      22      31      34      15
+  compares with whole-history average        150     111     140     149     103     268     133     319
+  knows if today closes above its open      2227   17651   32907   15462  610725   3e+06   17312  665855
+  trades at the close it just used           238      95     170     145     720   11731     417    1126
+  same, but not on the first day             236      95     170     145     720   11570     415    1126
+  peeks only from 2025 on                    259     133     278     277     899   16589     735    1376
+  opens not dividend-adjusted                219      79     157     149     749   10715     581    1100
+  cost charged on buys only                  255      98     180     190     762   11062     667    1115
+  buy and hold (real code)                   402     347     309     417    1324    8634     902     990

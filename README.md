@@ -4,6 +4,7 @@ A small project for learning about markets, and about working with an AI agent, 
 
 - **Step 1:** download real daily stock prices and chart them.
 - **Step 2:** test one simple trading rule on those prices, which is called a backtest. [Jump to it](#step-2-does-a-simple-rule-beat-doing-nothing).
+- **Step 3:** have a second agent, the Skeptic, try to prove that test wrong. [Jump to it](#step-3-the-skeptic).
 
 ## Step 1: real prices
 
@@ -25,6 +26,8 @@ python check.py
 python backtest.py
 python chart_backtest.py
 python check_backtest.py
+python skeptic/step2/blind_test.py
+python skeptic/step2/attack_test.py
 ```
 
 If `python` isn't recognized, use `py` instead. Command Prompt (`cmd`) works as well as PowerShell.
@@ -42,6 +45,10 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `backtest.py` | Pretends to follow the rule, and prints how it did against buy and hold. |
 | `chart_backtest.py` | Draws that comparison for SPY and Nvidia. |
 | `check_backtest.py` | Tries to catch the backtest cheating or getting its sums wrong. |
+| `.claude/agents/skeptic.md` | The Skeptic's instructions, in plain English. |
+| `skeptic/step2/blind_test.py` | The Skeptic's own version of the backtest. |
+| `skeptic/step2/attack_test.py` | The Skeptic's attacks on our claims. |
+| `skeptic/step2/report.md` | What the Skeptic concluded. |
 
 ## How to trust it without reading every line
 
@@ -108,3 +115,20 @@ What $100 became by December 23, 2026:
 - We picked these stocks already knowing how they did, so a win on Nvidia or Palantir says little about the next stock.
 - It is one rule over one stretch of history, and mostly a rising one.
 - Taxes are left out, and selling often usually means paying them sooner. Interest on the cash is left out too, which is slightly unfair to the rule.
+
+## Step 3: the Skeptic
+
+The Skeptic is an agent whose only job is to prove a backtest wrong. **[Read its report on step 2](skeptic/step2/report.md).**
+
+It worked in two jobs, each started fresh with no memory of our conversation:
+
+1. **Blind.** It got the rule in words and the prices, and was told not to open our code or results. It wrote its own backtest.
+2. **Attack.** It got our code and our claims, and tried to break each one.
+
+It reports problems and is told not to fix them, so step 2 above still says what it said before the Skeptic read it.
+
+**The blind job was not perfectly blind.** The project's saved notes reached it by accident, and they held our results for SPY, Nvidia and Palantir. Its matches on the other five stocks are the stronger evidence.
+
+**Use it on another rule.** Open this folder in Claude Code and ask: "Use the skeptic agent on my new backtest. The rule is ..., the prices are in `data`, and it should save its work in `skeptic/step4`." To keep the first job blind, give it only the rule and the prices, then ask for the second job separately.
+
+The report describes prices up to December 23, 2026. If you run `download.py` again later, the new days will change the numbers a little and the README comparison in `attack_test.py` will no longer match.
