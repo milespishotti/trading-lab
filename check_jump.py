@@ -12,6 +12,9 @@ from jump import first_buy, follow, hold, load, random_versions
 from settings import (BENCHMARK, COST, JUMP, JUMP_DATA, JUMP_FIRST_BUY, JUMP_HOLD_DAYS, JUMP_LIST, PLACES,
                       RANDOM_TRIES)
 
+# The companies on the list that Yahoo has no prices for. sp100_2010.csv says what became of each.
+MISSING = {"AVP", "BNI", "COV", "DD", "DELL", "EMC", "HNZ", "MON", "NWSA", "NYX", "RTN", "S", "SLE", "TWX", "WAG"}
+
 problems = 0
 
 
@@ -111,44 +114,56 @@ def account(trades, opens, closes, first, cost):
     return pd.Series(values, index=closes.index[first:])
 
 
-def random_again(trades, opens, closes, first, tries):
-    """Random versions made a slower way, with different dice."""
-    random = np.random.default_rng(2)
+def random_again(trades, opens, closes, cost):
+    """Every random version worked out again, with the same dice: first what each one buys, then the money."""
+    random = np.random.default_rng(1)
     names = [n for n in closes if n != BENCHMARK]
-    has_open = {n: opens[n].notna().tolist() for n in names}
-    last = {n: closes[n].notna().to_numpy().nonzero()[0].max() for n in names}
-    results = []
-    for _ in range(tries):
-        picked = []
-        for _, buy, _, _ in trades:
-            taken = {n for n, _, sell, early in picked if sell > buy or (sell == buy and early)}
-            n = random.choice([n for n in names if has_open[n][buy] and n not in taken])
-            early = last[n] < buy + JUMP_HOLD_DAYS and last[n] < len(closes) - 1
-            picked.append((n, buy, last[n] if early else buy + JUMP_HOLD_DAYS, early))
-        results.append(final_value(picked, opens, closes))
-    return np.array(results)
+    open_, close = opens[names].to_numpy(), closes[names].to_numpy()
+    end = len(closes) - 1
+    last = np.array([np.isfinite(close[:, i]).nonzero()[0].max() for i in range(len(names))])
+    buys = np.array([buy for _, buy, _, _ in trades])
+    due = buys + JUMP_HOLD_DAYS
+    every = np.arange(RANDOM_TRIES)
 
+    picks, stops = [], []  # one array per purchase: which stock, and the day its money comes back
+    for i, buy in enumerate(buys):
+        dice = random.random((RANDOM_TRIES, len(names)))
+        dice[:, np.isnan(open_[buy])] = -1
+        for j in range(i):
+            if due[j] > buy:
+                held = stops[j] >= buy
+                dice[every[held], picks[j][held]] = -1
+        picks.append(dice.argmax(axis=1))
+        early = (last[picks[i]] < due[i]) & (last[picks[i]] < end)
+        stops.append(np.where(early, last[picks[i]], due[i]))
+    fair = all((picks[i] != picks[j])[stops[j] >= buys[i]].all()
+               for i in range(len(buys)) for j in range(i) if due[j] > buys[i])
 
-def final_value(trades, opens, closes):
-    """Like account(), but only visits days when something is bought or sold, to save time."""
-    open_, close = opens.to_numpy(), closes.to_numpy()
-    column = {n: i for i, n in enumerate(closes)}
-    events = []  # (day, order within the day, trade number)
-    for i, (_, buy, sell, early) in enumerate(trades):
-        events.append((buy, 1, i))
-        if sell < len(closes):
-            events.append((sell, 2 if early else 0, i))
-    cash, shares = 100.0, {}
-    for day, what, i in sorted(events):
-        stock = column[trades[i][0]]
-        if what == 1:
-            worth = cash + sum(count * open_[day, column[trades[j][0]]] for j, count in shares.items())
-            spend = min(worth / PLACES, cash)
-            cash -= spend
-            shares[i] = spend * (1 - COST) / open_[day, stock]
+    # An early stop is paid at that day's close, so it counts from the next morning.
+    cash, shares = np.full(RANDOM_TRIES, 100.0), np.zeros((len(buys), RANDOM_TRIES))
+    waiting = np.zeros(len(buys), dtype=bool)
+    for i, buy in enumerate(buys):
+        for j in np.flatnonzero(waiting):
+            early = stops[j] < due[j]
+            sold = np.where(early, stops[j] < buy, due[j] <= buy)
+            price = np.where(early, close[np.minimum(stops[j], end), picks[j]], open_[min(due[j], end), picks[j]])
+            cash = cash + np.where(sold, shares[j] * np.nan_to_num(price) * (1 - cost), 0)
+            shares[j] = np.where(sold, 0, shares[j])
+            waiting[j] = shares[j].any()
+        worth = cash + sum(shares[j] * np.nan_to_num(open_[buy, picks[j]]) for j in np.flatnonzero(waiting))
+        spend = np.minimum(worth / PLACES, cash)
+        cash = cash - spend
+        shares[i] = spend * (1 - cost) / open_[buy, picks[i]]
+        waiting[i] = True
+    for j in np.flatnonzero(waiting):
+        early = stops[j] < due[j]
+        if due[j] <= end:
+            price = np.where(early, close[np.minimum(stops[j], end), picks[j]], open_[due[j], picks[j]])
+            cash = cash + shares[j] * price * (1 - cost)
         else:
-            cash += shares.pop(i) * (close if what else open_)[day, stock] * (1 - COST)
-    return cash + sum(count * close[-1, column[trades[j][0]]] for j, count in shares.items())
+            price = close[np.minimum(stops[j], end), picks[j]]
+            cash = cash + shares[j] * price * np.where(early, 1 - cost, 1)
+    return cash, fair
 
 
 def raw_prices():
@@ -164,7 +179,8 @@ def raw_prices():
 
 def real_prices():
     print("Real prices")
-    report((JUMP, JUMP_HOLD_DAYS, PLACES, COST, JUMP_FIRST_BUY) == (0.08, 42, 10, 0.001, "2010-01-05"),
+    report((JUMP, JUMP_HOLD_DAYS, PLACES, COST, JUMP_FIRST_BUY, RANDOM_TRIES)
+           == (0.08, 42, 10, 0.001, "2010-01-05", 10_000),
            "settings.py matches the rule in RULES.md")
     opens, closes = load()
     raw_opens, raw_closes = raw_prices()
@@ -173,6 +189,13 @@ def real_prices():
     listed = pd.read_csv(JUMP_LIST)
     found = set(listed.loc[listed["prices"] == "yes", "yahoo"])
     report(found | {BENCHMARK} == set(closes), f"all {len(found)} price histories in the list are used, and no others")
+    missing = set(listed.loc[listed["prices"] == "no", "ticker"])
+    report(missing == MISSING and listed["ticker"].nunique() == 101,
+           f"the list has 101 companies, and only the {len(MISSING)} known ones have no prices")
+    # Xerox's price was already adjusted for its 2017 spin-off, so the dividend must not count it again.
+    xerox = pd.read_csv(JUMP_DATA / "XRX.csv", index_col="date")
+    scale = xerox["adj_close"] / xerox["close"]
+    report(np.isclose(scale["2016-12-30"], scale["2017-01-03"]), "Xerox's spin-off is counted once")
     traded = closes.notna()
     holes = sum(not traded[n].loc[traded[n].idxmax():traded[n][::-1].idxmax()].all() for n in closes)
     report(holes == 0 and (opens.notna() == traded).all().all(), "no missing days or opening prices")
@@ -210,42 +233,62 @@ def real_prices():
     report(same, "changing future prices does not change past decisions")
 
     luck = random_versions(trades["buy"], opens, closes)
-    slow = random_again(again, raw_opens, raw_closes, first, 1500)
-    close_enough = np.abs(np.percentile(luck, [25, 50, 75]) / np.percentile(slow, [25, 50, 75]) - 1).max()
-    report(len(luck) == RANDOM_TRIES and close_enough < 0.06,
-           f"random versions match 1,500 made a slower way, with different dice (within {close_enough:.1%})")
-    # If every stock is the same stock, picking at random must give the same answer every time.
-    clones = [pd.DataFrame({n: prices[BENCHMARK] for n in prices}) for prices in (opens, closes)]
-    twin = [(n, buy, buy + JUMP_HOLD_DAYS, False) for n, buy, _, _ in again]
-    report(np.allclose(random_versions(trades["buy"], *clones), final_value(twin, *clones)),
-           "when every stock is identical, every random version gives the same right answer")
-    printed_page(rule, free, spy, trades, luck, opens, closes, first)
+    free_luck = random_versions(trades["buy"], opens, closes, cost=0)
+    slow, fair = random_again(again, raw_opens, raw_closes, COST)
+    free_slow, _ = random_again(again, raw_opens, raw_closes, 0)
+    report(fair, "random versions never own the same stock twice at once")
+    report(np.array_equal(luck.shape, slow.shape) and np.allclose(luck, slow) and np.allclose(free_luck, free_slow),
+           f"all {len(slow):,} random versions match a second way of adding them up, with and without costs")
+    printed_page(rule, free, spy, again, slow, free_slow, raw_opens, raw_closes, first)
 
 
-def printed_page(rule, free, spy, trades, luck, opens, closes, first):
-    """Read what jump.py prints and compare it with the numbers worked out here."""
+def printed_page(rule, free, spy, trades, luck, free_luck, opens, closes, first):
+    """Read what jump.py prints and compare every number with one worked out here."""
     page = io.StringIO()
     with contextlib.redirect_stdout(page):
         jump.main()
     page = page.getvalue()
+    days, end = closes.index, len(closes)
 
-    def drop(value):
-        return f"{(value / value.cummax() - 1).min():.1%}"
+    def line(name, value):
+        drop = (value / value.cummax() - 1).min()
+        years = (days[-1] - days[first]).days / 365.25
+        return name, f"{value.iloc[-1]:,.2f}", f"{(value.iloc[-1] / 100) ** (1 / years) - 1:.1%}", f"{drop:.1%}"
 
-    free_luck = random_versions(trades["buy"], opens, closes, cost=0)
-    expected = []
+    expected, shares = [], []
     for value, held, lucky in ((rule, spy, luck), (free, spy / (1 - COST), free_luck)):
-        expected += [(f"{value.iloc[-1]:,.2f}", drop(value)), (f"{held.iloc[-1]:,.2f}", drop(held)),
-                     (f"{np.median(lucky):,.2f}", "")]
-    found = re.findall(r"^  (?:Rule|SPY|Middle random version) +([\d,.]+)(?: +\S+ +(\S+))?$", page, re.M)
-    shares = re.findall(r"The rule beat (\S+) of", page)
-    report(found == expected and shares == [f"{(lucky < value.iloc[-1]).mean():.1%}" for value, lucky in
-                                            ((rule, luck), (free, free_luck))],
-           "the printed table is right, worst drops and share beaten included")
-    gains = [opens[t.stock].iloc[int(t.sell)] / opens[t.stock].iloc[t.buy] - 1
-             if t.sell == t.buy + JUMP_HOLD_DAYS else closes[t.stock].iloc[int(t.sell)] / opens[t.stock].iloc[t.buy] - 1
-             for t in trades.itertuples() if not pd.isna(t.sell)]
-    report(f"per finished trade before costs: {np.mean(gains):.2%}." in page, "the printed average gain is right")
+        low, high = np.percentile(lucky, [5, 95])
+        expected += [line("Rule", value), line("SPY", held), ("Middle random version", f"{np.median(lucky):,.2f}", "", "")]
+        shares.append((f"{low:,.2f}", f"{high:,.2f}", f"{(lucky < value.iloc[-1]).mean():.1%}"))
+    found = re.findall(r"^  (Rule|SPY|Middle random version) +([\d,.]+)(?: +(\S+) +(\S+))?$", page, re.M)
+    report(found == expected, "the printed table is right, yearly gains and worst drops included")
+    found = re.findall(r"between \$(\S+) and \$(\S+)\n  The rule beat (\S+) of", page)
+    report(found == shares, "the printed range and share beaten are right")
+
+    gains = [(n, buy, (closes if early else opens)[n].iloc[sell] / opens[n].iloc[buy] - 1)
+             for n, buy, sell, early in trades if sell < end]
+    owned = sum(min(sell, end) - buy for _, buy, sell, _ in trades) / (end - first)
+    only = [g for _, _, g in gains]
+    usual = {n: [] for n in closes}
+    for n in closes:
+        prices = opens[n].tolist()
+        usual[n] = [prices[d + JUMP_HOLD_DAYS] / prices[d] - 1 for d in range(first, end - JUMP_HOLD_DAYS)]
+    stocks = np.concatenate([g for n, g in usual.items() if n != BENCHMARK])
+    report(f"{len(trades)} trades. On an average day it owned {owned:.1f} of {PLACES} places." in page
+           and f"costs: {np.mean(only):.2%}. Made money: {np.mean(np.array(only) > 0):.0%}." in page
+           and f"days: {np.nanmean(stocks):.2%} for stocks on the list, {np.mean(usual[BENCHMARK]):.2%} for" in page,
+           "the printed places owned and average gains are right")
+
+    years = {}
+    for _, buy, gain in gains:
+        years.setdefault(str(days[buy].year), []).append(gain)
+    found = re.findall(r"^  (\d{4}) +(\d+) trades +(\S+)$", page, re.M)
+    report(found == [(y, str(len(g)), f"{np.mean(g):+.1%}") for y, g in sorted(years.items())],
+           "the printed gains by year are right")
+    ranked = sorted(gains, key=lambda g: -g[2])
+    found = re.findall(r"^  (\S+) +bought (\S+) +(\S+)$", page, re.M)
+    report(found == [(n, f"{days[buy]:%Y-%m-%d}", f"{gain:+.1%}") for n, buy, gain in ranked[:3] + ranked[-3:]],
+           "the printed best and worst trades are right")
 
 
 if __name__ == "__main__":

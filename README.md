@@ -8,6 +8,7 @@ A small project for learning about markets, and about working with an AI agent, 
 - **Step 4:** test a second rule, owning the strongest parts of the market. [Jump to it](#step-4-ride-the-strongest-sectors).
 - **Step 5:** follow that rule in a practice account, going forward from today. [Jump to it](#step-5-paper-trading).
 - **Step 6:** test a third rule, buying the dip. [Jump to it](#step-6-buy-the-dip).
+- **Step 7:** test a fourth rule, following big jumps in big companies. [Jump to it](#step-7-follow-the-big-jump).
 
 Every rule we try is listed in [RULES.md](RULES.md), written down before it is tested.
 
@@ -45,6 +46,12 @@ python chart_dip.py
 python check_dip.py
 python skeptic/step6/blind_test.py
 python skeptic/step6/attack_test.py
+python download_jump.py
+python jump.py
+python chart_jump.py
+python check_jump.py
+python skeptic/step7/blind_test.py
+python skeptic/step7/attack_test.py
 ```
 
 If `python` isn't recognized, use `py` instead. Command Prompt (`cmd`) works as well as PowerShell.
@@ -80,6 +87,12 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `chart_dip.py` | Draws that comparison, and where the random versions ended. |
 | `check_dip.py` | Tries to catch the step 6 test cheating or getting its sums wrong. |
 | `skeptic/step6/` | The Skeptic's own version, attacks and report for step 6. |
+| `sp100_2010.csv` | The S&P 100 as it stood in January 2010, and what became of the companies with no prices. |
+| `download_jump.py` | Downloads prices for that list. Separate, so only step 7 waits for about 90 files. |
+| `jump.py` | Pretends to follow the step 7 rule, and prints how it did. |
+| `chart_jump.py` | Draws that comparison, and where the random versions ended. |
+| `check_jump.py` | Tries to catch the step 7 test cheating or getting its sums wrong. |
+| `skeptic/step7/` | The Skeptic's own version, attacks and report for step 7. |
 
 ## How to trust it without reading every line
 
@@ -300,3 +313,57 @@ It wrote its own version first, without seeing our code or results, and got the 
 - Cash earns nothing here. In real life it would earn some interest, which would help the rule against holding but not against random days, because both sit in cash equally long.
 - Taxes are left out, and this rule would owe them every year.
 - This is the third rule we have tried. The more we try, the likelier one looks good by luck.
+
+## Step 7: follow the big jump
+
+**The rule:** when a big company's stock beats SPY by 8 points or more in one day, buy it at the next morning's open and sell 42 trading days later, which is about two months. Put a tenth of the account in each, up to ten at once. The exact wording is in [RULES.md](RULES.md), saved before the test was run.
+
+**The companies:** the S&P 100 as it stood in January 2010, from [the Wikipedia page of January 12, 2010](https://en.wikipedia.org/w/index.php?title=S%26P_100&oldid=337347752). We could not pick winners with hindsight, because the list was fixed before the test begins. That page lists 101 names, so one is probably a mistake, and we kept them all.
+
+![The rule against holding SPY and against random stocks](charts/jump.png)
+
+What $100 became from January 5, 2010 to December 23, 2026:
+
+| | After costs | Before costs | Worst drop, after costs |
+|---|---|---|---|
+| **The rule** | **$225** | $241 | -27% |
+| SPY, buy and hold | **$873** | $874 | -34% |
+| The middle of 10,000 random versions | $202 | $216 | |
+
+The random versions buy on the same mornings as the rule, with the same size, holding time and costs, but pick any company on the list.
+
+**What happened**
+
+- **It lost badly to holding SPY.** Big jumps are rare in big companies, so on an average day it owned only 3.4 of its 10 places and the rest of the money sat in cash.
+- **It beat 71.8% of the random versions.** The bar set in advance was 98.75%. A rule with no skill would do at least this well about 28% of the time, so this is not evidence that jumps keep going.
+- **The average trade gained 3.25%,** against 2.49% for the average stock on the list bought on the same mornings, and 2.32% over any 42 trading days. That is before costs of about 0.2% a trade, and a gap that small could be luck.
+- **It leans on two trades.** Intel (+153%) and Xerox (+149%), both bought in April 2026. Without them the rule makes $174 and beats only 21% of the random versions.
+
+**What is missing**
+
+- **15 of the 101 companies have no free prices,** mostly because they were bought by another company. [The list](sp100_2010.csv) says what happened to each.
+- **We can't say how much that matters.** A stock often jumps on the day a buyout is announced and then barely moves until the deal closes, and the rule would have bought some of those. The Skeptic added 15 made-up trades like that. The money hardly changed, but the share of random versions beaten fell from 73% to 65%.
+
+**What the Skeptic found**
+
+It wrote its own version first, without seeing our code or results, and picked the same 351 trades. Then it attacked ours. **[Read its report](skeptic/step7/report.md).**
+
+- **Losing to SPY is solid, and cash is the reason.** The same amounts put into SPY on the same days would also have made $225. The stocks weren't bad, there just weren't enough of them. Keeping the spare cash in SPY would have made $807, which still loses.
+- **Smaller jumps looked much better.** A 6-point jump held 42 days beat 99.7% of random versions and made $649. That is a hint and not a pass: it was one of 42 settings tried, and we only know it did well because we looked. Testing it properly needs its own line in RULES.md and prices we haven't seen.
+
+**Fixed since the report:** it lists 15 ways to break the test that `check_jump.py` missed. The checks now catch all 15, and the saved `attack_results.txt` is from a rerun after that fix. The report also calls three sentences on this page shaky, and those are now reworded.
+
+**Check it without reading the code**
+
+- Run `check_jump.py`. It includes a seven-day example you can redo on paper.
+- Break it on purpose: in `jump.py`, change `jumps[day - 1, s] > 0` to `jumps[day, s] > 0` and `-jumps[day - 1]` to `-jumps[day]`. The rule then buys in the morning, before the jump has happened. `jump.py` will show about $1,136 instead of $225, and `check_jump.py` should say FAIL. Then change it back.
+
+**What this does not prove**
+
+- It is one list of companies over one stretch of history, and mostly a rising one.
+- Cash earns nothing here. The Skeptic found that a steady 3% a year on it would lift the rule to $312, still far behind.
+- We could not check Yahoo's prices against a second source. We fixed one mistake in them: Xerox's 2017 spin-off was counted twice.
+- Taxes are left out, and this rule would owe them every year.
+- This is the fourth rule we have tried. The more we try, the likelier one looks good by luck.
+
+**A side note that does not count:** on our own seven stocks since 2016 the rule made $191, against $441 for SPY.
