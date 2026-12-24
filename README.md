@@ -5,6 +5,9 @@ A small project for learning about markets, and about working with an AI agent, 
 - **Step 1:** download real daily stock prices and chart them.
 - **Step 2:** test one simple trading rule on those prices, which is called a backtest. [Jump to it](#step-2-does-a-simple-rule-beat-doing-nothing).
 - **Step 3:** have a second agent, the Skeptic, try to prove that test wrong. [Jump to it](#step-3-the-skeptic).
+- **Step 4:** test a second rule, owning the strongest parts of the market. [Jump to it](#step-4-ride-the-strongest-sectors).
+
+Every rule we try is listed in [RULES.md](RULES.md), written down before it is tested.
 
 ## Step 1: real prices
 
@@ -28,6 +31,11 @@ python chart_backtest.py
 python check_backtest.py
 python skeptic/step2/blind_test.py
 python skeptic/step2/attack_test.py
+python sectors.py
+python chart_sectors.py
+python check_sectors.py
+python skeptic/step4/blind_test.py
+python skeptic/step4/attack_test.py
 ```
 
 If `python` isn't recognized, use `py` instead. Command Prompt (`cmd`) works as well as PowerShell.
@@ -49,6 +57,11 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `skeptic/step2/blind_test.py` | The Skeptic's own version of the backtest. |
 | `skeptic/step2/attack_test.py` | The Skeptic's attacks on our claims. |
 | `skeptic/step2/report.md` | What the Skeptic concluded. |
+| `RULES.md` | Every rule we have tried, each written down before its test. |
+| `sectors.py` | Pretends to follow the step 4 rule, and prints how it did. |
+| `chart_sectors.py` | Draws that comparison, and which funds the rule owned. |
+| `check_sectors.py` | Tries to catch the step 4 test cheating or getting its sums wrong. |
+| `skeptic/step4/` | The Skeptic's own version, attacks and report for step 4. |
 
 ## How to trust it without reading every line
 
@@ -131,6 +144,49 @@ It reports problems and is told not to fix them. Its report describes step 2 as 
 
 **The blind job was not perfectly blind.** The project's saved notes reached it by accident, and they held our results for SPY, Nvidia and Palantir. Its matches on the other five stocks are the stronger evidence.
 
-**Use it on another rule.** Open this folder in Claude Code and ask: "Use the skeptic agent on my new backtest. The rule is ..., the prices are in `data`, and it should save its work in `skeptic/step4`." To keep the first job blind, give it only the rule and the prices, then ask for the second job separately.
+**Use it on another rule.** Open this folder in Claude Code and ask: "Use the skeptic agent on my new backtest. The rule is ..., the prices are in `data`, and it should save its work in `skeptic/step5`." To keep the first job blind, give it only the rule and the prices, then ask for the second job separately.
 
 The report describes prices up to December 23, 2026. If you run `download.py` again later, the new days will change the numbers a little and the README comparison in `attack_test.py` will no longer match.
+
+## Step 4: ride the strongest sectors
+
+**The rule:** at the end of each month, rank ten funds by how much they rose over the past year, and own the top three. Nine of the funds cover one part of the market each, such as tech or energy, and the tenth is defense. The exact wording is in [RULES.md](RULES.md), saved before the test was run.
+
+![The rule against SPY and all ten funds](charts/sectors.png)
+
+What $100 became from June 1, 2007 to December 23, 2026:
+
+| | $100 became | Per year | Worst drop |
+|---|---|---|---|
+| **The rule** | **$690** | 10.4% | **-46%** |
+| SPY, buy and hold | $683 | 10.3% | -55% |
+| All ten funds equally | $649 | 10.0% | -54% |
+
+**What happened**
+
+- **On money it was a tie.** The rule finished $7 ahead of SPY after 19 years, which is about 1%. By the test we set in advance it won, but a gap that small is not evidence that it works.
+- **The win is recent.** The rule was behind SPY from March 2023 until October 12, 2026, and was behind on more than half of all days.
+- **Its worst drop was smaller,** 46% against 55%, both ending on March 9, 2009. It also fell less than SPY in the 2020 and 2022 crashes. In 2022 it owned energy all year, and gained 8% while SPY lost 18%.
+- **It paid for that in the good years.** From the 2009 low to September 2021 the rule grew $100 to $495, and SPY to $848.
+- **It leans on a few funds.** Without ITA, the defense fund we added by hand, the rule made $613. That is less than SPY, and slightly less than owning the other nine equally ($618). It also loses to SPY without tech ($495), energy ($552) or everyday goods ($647).
+
+**What the Skeptic found**
+
+It wrote its own version first, without seeing our code or results, and got the same numbers. Then it attacked ours. **[Read its report](skeptic/step4/report.md).**
+
+- **The $7 win means nothing.** Picking three funds at random, with the same number of swaps, beat SPY in 24% of 20,000 tries. If each trade cost 0.11% instead of 0.1%, SPY would win.
+- **The setting matters too much.** Looking back 8, 9 or 11 months also beat SPY. Looking back 10 or 13 months lost to it.
+- **The smaller worst drop is a better result.** Only about 1 random try in 20 did as well. But there were only three big crashes, so it is a hint and not proof.
+
+**Fixed since the report:** the report calls "Defense did the work" wrong, and this page no longer says it. It also lists nine ways to break the test that `check_sectors.py` missed. The checks now catch all nine, so `attack_test.py` shows FAIL for them where the saved `attack_results.txt` shows PASS.
+
+**Check it without reading the code**
+
+- Run `check_sectors.py`. It includes a two-fund example you can redo on paper.
+- Break it on purpose: in `sectors.py`, change `.set_axis(first_days)` to `.shift(-1).set_axis(first_days)`, which lets the rule see a month ahead. `sectors.py` will show far better results, and `check_sectors.py` should say FAIL. Then change it back.
+
+**What this does not prove**
+
+- It is one stretch of history, with only a few big crashes in it.
+- Taxes are left out. The rule swaps funds about eight times a year, so in a normal account it would owe tax far sooner than someone holding SPY.
+- This is the second rule we have tried. The more we try, the likelier one wins by luck.

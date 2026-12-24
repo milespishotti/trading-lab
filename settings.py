@@ -30,3 +30,21 @@ COST = 0.001        # lost on every buy and every sell (0.001 = 0.1%, or $1 per 
 
 # How far each of these has to fall from its high before backtest.py calls it a crash.
 CRASH = {"SPY": 0.10, "NVDA": 0.30}
+
+# Step 4: ride the strongest. The full rule is written out in RULES.md.
+SECTORS = {
+    "XLK": "Tech",
+    "XLE": "Energy",
+    "XLV": "Health care",
+    "XLF": "Finance",
+    "XLI": "Industrials",
+    "XLU": "Utilities",
+    "XLB": "Materials",
+    "XLP": "Everyday goods",
+    "XLY": "Consumer spending",
+    "ITA": "Defense and aerospace",
+}
+SECTOR_START = "2006-05-01"      # the month ITA, the youngest of the ten, began
+SECTOR_DATA = DATA / "sectors"   # a separate folder, because these go back further
+TOP = 3                          # how many funds to own at once
+LOOKBACK_MONTHS = 12             # rank them by how much they rose over this many months
