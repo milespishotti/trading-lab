@@ -2,7 +2,10 @@
 
 A small project for learning about markets, and about working with an AI agent, using real prices and no real money.
 
-**Step 1 (this one): download real daily stock prices and chart them.**
+- **Step 1:** download real daily stock prices and chart them.
+- **Step 2:** test one simple trading rule on those prices, which is called a backtest. [Jump to it](#step-2-does-a-simple-rule-beat-doing-nothing).
+
+## Step 1: real prices
 
 ![Daily closing prices](charts/prices.png)
 
@@ -15,13 +18,16 @@ A small project for learning about markets, and about working with an AI agent, 
 3. Run these one at a time:
 
 ```
-py -m pip install -r requirements.txt
-py download.py
-py chart.py
-py check.py
+python -m pip install -r requirements.txt
+python download.py
+python chart.py
+python check.py
+python backtest.py
+python chart_backtest.py
+python check_backtest.py
 ```
 
-If `py` isn't recognized, use `python` instead. Command Prompt (`cmd`) works as well as PowerShell.
+If `python` isn't recognized, use `py` instead. Command Prompt (`cmd`) works as well as PowerShell.
 
 The prices land in `data` (they open in Excel) and the pictures in `charts`. Prices are not saved to GitHub because you can download them again at any time.
 
@@ -33,6 +39,9 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `download.py` | Asks Yahoo Finance for each stock's daily prices and saves a table per stock. |
 | `chart.py` | Reads those tables and draws the two pictures. |
 | `check.py` | Looks for signs that the data is wrong. |
+| `backtest.py` | Pretends to follow the rule, and prints how it did against buy and hold. |
+| `chart_backtest.py` | Draws that comparison for SPY and Nvidia. |
+| `check_backtest.py` | Tries to catch the backtest cheating or getting its sums wrong. |
 
 ## How to trust it without reading every line
 
@@ -51,5 +60,51 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 ## Things to keep in mind
 
 - The $100 chart starts on August 25, 2021, Rocket Lab's first day under its own name. Before that, its price history belongs to the shell company it merged with, so the code drops it.
-- We picked these companies already knowing some did very well. The chart does not show that picking stocks like these works. This is called hindsight or survivorship bias, and it will matter in step 2.
+- We picked these companies already knowing some did very well. The chart does not show that picking stocks like these works. This is called hindsight or survivorship bias, and it matters in step 2.
 - Yahoo's price feed is free and needs no account, but it isn't an official product and could change or stop.
+
+## Step 2: does a simple rule beat doing nothing?
+
+**The rule:** own a stock while it closes above its average price of the last 200 trading days. When it closes below, sell and sit in cash. The idea is to ride long climbs and step aside before a fall gets deep.
+
+**The opponent:** buy and hold, which means buying on the first day and never touching it.
+
+![The rule against buy and hold](charts/backtest.png)
+
+What $100 became by December 23, 2026:
+
+| Stock | Test starts | Rule | Buy and hold | Worst drop, rule | Worst drop, hold | Trades |
+|---|---|---|---|---|---|---|
+| SPY | Oct 2016 | $248 | **$402** | -24% | -34% | 62 |
+| LMT | Oct 2016 | $93 | **$347** | -50% | -37% | 113 |
+| NOC | Oct 2016 | $174 | **$309** | -37% | -38% | 73 |
+| RTX | Oct 2016 | $179 | **$417** | -34% | -52% | 113 |
+| RKLB | Jun 2022 | $749 | **$1,324** | -59% | -70% | 32 |
+| NVDA | Oct 2016 | **$10,875** | $8,634 | -49% | -66% | 34 |
+| MSFT | Oct 2016 | $644 | **$902** | -26% | -37% | 71 |
+| PLTR | Jul 2021 | **$1,100** | $990 | -48% | -79% | 29 |
+
+**What happened**
+
+- **The rule made less money on six of the eight.** It won on Nvidia and Palantir.
+- **It usually made the worst drop smaller.** On SPY the worst fall was 24% instead of 34%. Lockheed Martin was the exception.
+- **It softens crashes, then misses the rebound.** In the 2020 crash SPY fell 34% and the rule lost 19%. But by the time SPY was back at its old high, the rule was still down 9%, because it bought back in late.
+- **Sideways prices hurt it most.** Lockheed Martin kept crossing its average, so the rule kept selling low and buying back higher, 113 trades in all. Traders call this a whipsaw.
+- **The Nvidia win is fragile.** On October 6, 2026 the rule was behind. It pulled ahead because it sold before most of the crash that followed.
+
+**How the test is kept fair**
+
+- **No peeking.** You only know a closing price after the market closes, so the rule trades at the next morning's open. Using today's close to trade this morning would be cheating, and it is an easy mistake to make in a backtest.
+- **Same start date for both.** The first 200 days have no average yet, so neither side is measured on them.
+- **Trading costs.** Every buy or sell loses 0.1%. That is a guess at the gap between buying and selling prices. Change `COST` in `settings.py` to try others.
+
+**Check it without reading the code**
+
+- Run `check_backtest.py`. It includes a six-day example you can redo on paper.
+- Break it on purpose: in `backtest.py`, change `above.shift(1)` to `above.shift(0)`, which lets the rule peek. `backtest.py` will show much better results, and `check_backtest.py` should say FAIL. Then change it back.
+
+**What this does not prove**
+
+- We picked these stocks already knowing how they did, so a win on Nvidia or Palantir says little about the next stock.
+- It is one rule over one stretch of history, and mostly a rising one.
+- Taxes are left out, and selling often usually means paying them sooner. Interest on the cash is left out too, which is slightly unfair to the rule.
