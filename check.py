@@ -1,9 +1,9 @@
-"""Step 1c: check the downloaded prices for signs that something is wrong."""
+"""Check the downloaded prices for signs that something is wrong."""
 import sys
 
 import pandas as pd
 
-from settings import BENCHMARK, DATA, STOCKS
+from settings import BENCHMARK, DATA, SECTOR_DATA, SECTORS, STOCKS
 
 problems = 0
 
@@ -14,9 +14,9 @@ def report(ok, message):
     print(f"  {'PASS' if ok else 'FAIL'}  {message}")
 
 
-def check(ticker, market_days):
-    print(f"{ticker} ({STOCKS[ticker]})")
-    t = pd.read_csv(DATA / f"{ticker}.csv", index_col="date", parse_dates=True)
+def check(ticker, name, folder, market_days):
+    print(f"{ticker} ({name})")
+    t = pd.read_csv(folder / f"{ticker}.csv", index_col="date", parse_dates=True)
 
     report(not t.isna().any().any(), "no blank values")
     report(t.index.is_monotonic_increasing and t.index.is_unique, "dates in order, none repeated")
@@ -35,10 +35,16 @@ def check(ticker, market_days):
     print(f"  INFO  biggest one-day move: {move[move.abs().idxmax()]:+.1%} on {move.abs().idxmax():%Y-%m-%d}")
 
 
+def check_all(names, folder):
+    days = pd.read_csv(folder / f"{BENCHMARK}.csv", index_col="date", parse_dates=True).index
+    for ticker, name in names.items():
+        check(ticker, name, folder, days)
+
+
 if __name__ == "__main__":
-    days = pd.read_csv(DATA / f"{BENCHMARK}.csv", index_col="date", parse_dates=True).index
-    for name in STOCKS:
-        check(name, days)
+    check_all(STOCKS, DATA)
+    print("\nSector funds, step 4")
+    check_all({BENCHMARK: STOCKS[BENCHMARK], **SECTORS}, SECTOR_DATA)
     print()
     print(f"{problems} checks FAILED." if problems else "All checks passed.")
     sys.exit(bool(problems))

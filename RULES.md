@@ -5,7 +5,7 @@ Each rule is written here before it is tested, so nobody can quietly adjust it u
 | # | Rule | Written down | Result |
 |---|---|---|---|
 | 1 | Own a stock while it closes above its 200-day average | Step 2 | Dropped. It lost to buy and hold on SPY and on six of eight stocks |
-| 2 | Ride the strongest: own the three sector funds that rose most in the past year | Step 4 | Not tested yet |
+| 2 | Ride the strongest: own the three sector funds that rose most in the past year | Step 4 | A tie. $690 against $683 for SPY, which luck easily explains. Its worst drop was smaller, 46% against 55% |
 
 ## Rule 2: ride the strongest
 

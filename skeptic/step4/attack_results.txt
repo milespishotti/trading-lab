@@ -1,0 +1,251 @@
+Attack test, step 4. Money figures are what $100 became.
+
+==============================================================================
+0. CHECKS OF THIS SCRIPT
+==============================================================================
+Fast simulator against sectors.py, largest daily gap: 6.9e-15 of the value
+Same picks: True; same SPY: True; same all-ten: True
+Without ITA, rule and equal agree with sectors.py: True
+
+==============================================================================
+1. README NUMBERS AGAINST THE FROZEN BLIND SCRIPT
+==============================================================================
+Largest daily gap, sectors.py against blind: 2.2e-05
+  The rule, money                                README    690.0   blind   689.687   match
+  The rule, per year %                           README     10.4   blind    10.375   match
+  The rule, worst drop %                         README    -46.0   blind   -45.609   match
+  SPY, buy and hold, money                       README    683.0   blind   682.978   match
+  SPY, buy and hold, per year %                  README     10.3   blind    10.320   match
+  SPY, buy and hold, worst drop %                README    -55.0   blind   -55.189   match
+  All ten funds equally, money                   README    649.0   blind   649.324   match
+  All ten funds equally, per year %              README     10.0   blind    10.035   match
+  All ten funds equally, worst drop %            README    -54.0   blind   -54.089   match
+  lead over SPY, $                               README        7   blind     6.710   match
+  lead over SPY, %                               README        1   blind     0.982   match
+  rule in 2022, %                                README        8   blind     7.893   match
+  SPY in 2022, %                                 README      -18   blind   -18.175   match
+  rule without ITA, $                            README      613   blind   613.198   match
+  nine funds equally, $                          README      618   blind   618.018   match
+  new funds swapped in per year                  README        8   blind     7.770   match
+  2009 low to September 2021: $495 and $848 both fit on: 2021-09-08
+    range over that month: rule 483 to 516, SPY 810 to 853
+  Numbers that do not match: 0
+Statements
+  worst drop of rule    2008-05-20 to 2009-03-09
+  worst drop of SPY     2007-10-09 to 2009-03-09
+  worst drop of all ten 2007-10-09 to 2009-03-09
+  rule ahead of SPY on 46.2% of days, behind on 53.8%
+  last changes of leader: 2022-10-03 ahead; 2023-02-01 behind; 2023-02-10 ahead; 2023-02-13 behind; 2023-03-01 ahead; 2023-03-03 behind; 2026-10-12 ahead
+  days ahead from 2023-03-01 to 2026-10-11: 2 of 907
+  days ahead since 2026-10-12: 52 of 52; smallest lead 0.1%, largest 5.8%
+  rule / SPY money: high 1.37 on 2009-02-23, low after it 0.78 on 2021-09-08
+  decisions covering 2022 that owned energy: 12 of 12
+  Every SPY fall of 10% or more, high to low, then to recovery
+    2007-10-09 to 2009-03-09: rule  -43.4%, SPY  -55.2%, all ten  -54.1%; at recovery 2012-08-16 rule -2%, SPY +0%
+    2015-07-20 to 2016-02-11: rule  -16.2%, SPY  -13.0%, all ten  -12.1%; at recovery 2016-04-18 rule -6%, SPY +0%
+    2018-01-26 to 2018-02-08: rule   -9.7%, SPY  -10.1%, all ten   -9.7%; at recovery 2018-08-06 rule +0%, SPY +0%
+    2018-09-20 to 2018-12-24: rule  -20.6%, SPY  -19.3%, all ten  -19.0%; at recovery 2019-04-12 rule -6%, SPY +0%
+    2020-02-19 to 2020-03-23: rule  -30.3%, SPY  -33.7%, all ten  -38.0%; at recovery 2020-08-10 rule +4%, SPY +0%
+    2022-01-03 to 2022-10-12: rule   -5.1%, SPY  -24.5%, all ten  -13.8%; at recovery 2023-12-13 rule +17%, SPY +1%
+    2025-02-19 to 2025-04-08: rule  -13.0%, SPY  -18.8%, all ten  -14.7%; at recovery 2025-06-26 rule +6%, SPY +0%
+    2026-10-06 to 2026-12-15: rule   -7.2%, SPY  -11.6%, all ten   -3.1%; not yet
+  rule fell less in 6 of 8; behind SPY at recovery in 4 of 7
+  worst drop from own high, 2020-01-01 to 2020-12-31: rule -30.3%, SPY -33.7%
+  worst drop from own high, 2021-11-01 to 2023-06-30: rule -14.7%, SPY -24.5%
+  years SPY up (16): rule beat SPY in 4; multiplied up, rule/SPY = 0.61
+  years SPY down (3): rule beat SPY in 3; multiplied up, rule/SPY = 1.48
+  Last decision (2026-11-30): 3rd XLP 18.0712%, 4th XLB 18.0689%
+    had the 4th been picked instead: rule $684.82, SPY $682.98
+
+==============================================================================
+2. CHEATING
+==============================================================================
+Future opens and closes replaced by random ones after 80 dates: past moved in 0
+Future simply deleted after the same dates: earlier decisions differed in 0
+
+Broken copies of sectors.py, each run through a copy of check_sectors.py
+  what was broken                         checks   rule $  SPY $   ten $  which check failed
+  no change (control)                     PASS        690    683     649  -
+  PEEK README's example, a month ahead    FAIL       5617    708     677  hand days, hand sum, future
+  PEEK ranks on trade day's own close     FAIL        815    683     649  hand picks, hand sum, future
+  PEEK same, but only from 2025 on        FAIL        642    683     649  future
+  PEEK run() ranks on tomorrow's close    PASS        815    683     649  -
+  PEEK run() ranks a month ahead          PASS       4946    683     649  -
+  TIME trades at the previous close       FAIL        730    685     649  hand sum, SPY sum
+  TIME same, but not on the first day     FAIL        728    683     647  hand sum
+  TIME ranks an unfinished month          FAIL        690    683     649  hand days, hand picks, hand sum, every month
+  TIME 11-month lookback, not 12          PASS        760    708     677  -
+  COST none on sales                      FAIL        727    683     651  hand sum
+  COST none on trims and top-ups          PASS        692    683     653  -
+  COST none on first purchase             FAIL        690    684     650  hand sum, SPY sum
+  COST none from 2010 on                  FAIL        758    683     653  hand sum
+  COST rule trades free inside run()      PASS        766    683     649  -
+  DATA SPY gets no dividends              PASS        690    477     649  -
+  DATA nobody gets dividends              PASS        481    477     433  -
+  DATA opens not dividend-adjusted        PASS        482    477     433  -
+  FAIR all-ten pays ten times the cost    PASS        690    683     610  -
+Missed 9 of 18 breaks: PEEK run() ranks on tomorrow's close; PEEK run() ranks a month ahead; TIME 11-month lookback, not 12; COST none on trims and top-ups; COST rule trades free inside run(); DATA SPY gets no dividends; DATA nobody gets dividends; DATA opens not dividend-adjusted; FAIR all-ten pays ten times the cost
+
+==============================================================================
+3. OTHER SETTINGS (rule, SPY and equal holding always over the same days)
+==============================================================================
+                                       rule    SPY  equal    rule   SPY equal   rule beats
+                                          $      $      $          worst drop   SPY  equal
+  THE RULE AS WRITTEN                   690    683    649    -46%  -55%  -54%   yes  yes
+Lookback (own 3)
+    3 months                            500    683    649    -49%  -55%  -54%   no   no
+    4 months                            462    683    649    -52%  -55%  -54%   no   no
+    5 months                            522    683    649    -52%  -55%  -54%   no   no
+    6 months                            453    683    649    -51%  -55%  -54%   no   no
+    7 months                            580    683    649    -47%  -55%  -54%   no   no
+    8 months                            800    683    649    -46%  -55%  -54%   yes  yes
+    9 months                            730    683    649    -47%  -55%  -54%   yes  yes
+    10 months                           538    683    649    -49%  -55%  -54%   no   no
+    11 months                           726    683    649    -48%  -55%  -54%   yes  yes
+    13 months                           664    694    658    -49%  -55%  -54%   no   yes
+    14 months                           563    721    680    -49%  -55%  -54%   no   no
+    15 months                           568    710    670    -49%  -55%  -54%   no   no
+    18 months                           460    703    647    -52%  -54%  -54%   no   no
+    24 months                           518    737    666    -52%  -51%  -51%   no   no
+How many funds (12 months)
+    top 1                               474    683    649    -50%  -55%  -54%   no   no
+    top 2                               490    683    649    -46%  -55%  -54%   no   no
+    top 4                               619    683    649    -50%  -55%  -54%   no   no
+    top 5                               731    683    649    -50%  -55%  -54%   yes  yes
+Trading cost
+    0.00%                               766    684    654    -45%  -55%  -54%   yes  yes
+    0.05%                               727    683    652    -46%  -55%  -54%   yes  yes
+    0.20%                               621    682    645    -46%  -55%  -54%   no   no
+    0.30%                               558    682    640    -46%  -55%  -54%   no   no
+    0.50%                               452    680    632    -46%  -55%  -54%   no   no
+    the lead over SPY is gone once each trade costs 0.109%
+Other fair readings
+    skip the latest month               546    683    649    -48%  -55%  -54%   no   no
+    rank without dividends              682    683    649    -50%  -55%  -54%   no   yes
+    trade at that day's close           658    682    652    -46%  -55%  -54%   no   yes
+    never trim, only swap               660    683    649    -46%  -55%  -54%   no   yes
+Deciding later in the month (trading days after month end)
+    1 days later                        710    684    654    -47%  -55%  -54%   yes  yes
+    2 days later                        714    684    656    -48%  -55%  -54%   yes  yes
+    3 days later                        752    688    661    -50%  -55%  -54%   yes  yes
+    4 days later                        839    693    669    -49%  -55%  -54%   yes  yes
+    5 days later                        807    703    681    -50%  -55%  -54%   yes  yes
+    6 days later                        720    696    669    -49%  -55%  -54%   yes  yes
+    7 days later                        863    698    665    -47%  -55%  -54%   yes  yes
+    8 days later                        713    698    665    -48%  -55%  -54%   yes  yes
+    9 days later                        728    691    655    -48%  -55%  -54%   yes  yes
+    10 days later                       732    683    651    -49%  -55%  -54%   yes  yes
+    11 days later                       758    682    651    -47%  -55%  -54%   yes  yes
+    12 days later                       639    686    658    -47%  -55%  -54%   no   no
+    13 days later                       686    681    665    -47%  -55%  -54%   yes  yes
+    14 days later                       519    693    667    -52%  -55%  -54%   no   no
+    15 days later                       519    691    664    -51%  -55%  -54%   no   no
+    16 days later                       529    697    669    -51%  -55%  -54%   no   no
+    17 days later                       564    697    666    -52%  -55%  -54%   no   no
+    18 days later                       598    706    670    -52%  -55%  -54%   no   no
+Of these 46 settings: rule beat SPY in 19, beat equal holding in 23, beat both in 19,
+  had a smaller worst drop than SPY in 45, than equal holding in 45
+  decision-day group only: beat SPY in 12 of 18; rule $519 to $863
+
+Grid: rule $ by lookback (down) and number of funds (across); * = beat SPY ($683)
+  months     top 1    top 2    top 3    top 4    top 5
+       3      416      621      500      557      537 
+       4      449      539      462      512      546 
+       5      596      544      522      655      602 
+       6      423      552      453      444      536 
+       7      485      823*     580      651      683*
+       8      656      775*     800*     695*     707*
+       9      712*     453      730*     739*     757*
+      10      670      520      538      574      684*
+      11      669      557      726*     753*     708*
+      12      474      490      690*     619      731*
+  of 50: beat SPY 16, beat equal 21, smaller worst drop than SPY 50, than equal 45
+  the rule as written ranks 14 of 50; middle setting $588
+
+OTHER START AND END DATES (exact restarts, each paying its own first purchase)
+  every start month, to today, at least 1 year     beat SPY   121 of   223 (54%), equal 80%, middle rule/SPY 1.01
+  every start month, to today, at least 5 years    beat SPY    76 of   175 (43%), equal 74%, middle rule/SPY 0.98
+  same start, every month-end finish after 1 year  beat SPY    98 of   224 (44%), equal 29%, middle rule/SPY 0.96
+  every start and finish, at least 5 years         beat SPY  1824 of 15411 (12%), equal 22%, middle rule/SPY 0.84
+  every start and finish, at least 10 years        beat SPY   106 of  6671 ( 2%), equal 13%, middle rule/SPY 0.81
+  Starts by first purchase, to 2026-12-23: rule / SPY / equal, worst drops
+    2007-06-01  $ 690 / $ 683 / $ 649    -46% /  -55% /  -54%
+    2008-01-02  $ 638 / $ 707 / $ 651    -46% /  -52% /  -52%
+    2009-01-02  $ 899 / $1119 / $1010    -30% /  -34% /  -38%
+    2010-01-04  $ 737 / $ 880 / $ 785    -30% /  -34% /  -38%
+    2011-01-03  $ 646 / $ 765 / $ 677    -30% /  -34% /  -38%
+    2012-01-03  $ 681 / $ 743 / $ 650    -30% /  -34% /  -38%
+    2013-01-02  $ 619 / $ 640 / $ 565    -30% /  -34% /  -38%
+    2014-01-02  $ 451 / $ 495 / $ 434    -30% /  -34% /  -38%
+    2015-01-02  $ 414 / $ 433 / $ 381    -30% /  -34% /  -38%
+    2016-01-04  $ 446 / $ 437 / $ 391    -30% /  -34% /  -38%
+    2017-01-03  $ 418 / $ 381 / $ 333    -30% /  -34% /  -38%
+    2018-01-02  $ 349 / $ 314 / $ 277    -30% /  -34% /  -38%
+    2019-01-02  $ 374 / $ 335 / $ 301    -30% /  -34% /  -38%
+    2020-01-02  $ 297 / $ 250 / $ 230    -30% /  -34% /  -38%
+    2021-01-04  $ 240 / $ 212 / $ 214    -15% /  -24% /  -17%
+    2022-01-03  $ 207 / $ 165 / $ 168    -15% /  -24% /  -17%
+    2023-01-03  $ 193 / $ 201 / $ 174    -15% /  -19% /  -15%
+    2024-01-02  $ 173 / $ 161 / $ 154    -15% /  -19% /  -15%
+    2025-01-02  $ 151 / $ 127 / $ 132    -13% /  -19% /  -15%
+
+==============================================================================
+4. LEAVING OUT EACH FUND IN TURN (same dates, own the top 3 of the other nine)
+==============================================================================
+  left out     rule $    SPY $ nine equal $  rule drop      beats
+  nothing         690      683          649     -45.6% SPY and equal
+  XLK             495      683          573     -45.6%    neither
+  XLE             552      683          672     -49.2%    neither
+  XLV             704      683          637     -50.3% SPY and equal
+  XLF             686      683          704     -45.6%        SPY
+  XLI             721      683          649     -45.6% SPY and equal
+  XLU             813      683          667     -47.6% SPY and equal
+  XLB             692      683          685     -47.4% SPY and equal
+  XLP             647      683          654     -53.7%    neither
+  XLY             700      683          631     -45.6% SPY and equal
+  ITA             613      683          618     -45.6%    neither
+  From most to least missed: XLK -195, XLE -138, ITA -76, XLP -42, XLF -3, XLB +2, XLY +10, XLV +15, XLI +31, XLU +123
+  Rule beat SPY in 6 of 10, equal holding in 5 of 10, smaller worst drop than SPY in 10 of 10
+  Without ITA at other settings (lookback 3 to 12, top 1 to 5):
+    beat SPY in 10 of 50, nine equal in 18 of 50; ITA helped in 36 of 50; with ITA beat SPY in 16 of 50
+  $100 in each fund alone, same dates
+    XLK 1670, ITA 888, XLY 754, XLV 688, XLI 623, XLP 540, XLU 409, XLB 369, XLE 324, XLF 264
+
+==============================================================================
+5. LUCK
+==============================================================================
+Month by month the rule and SPY differed by 2.3 points (typical size). Over 235 months that adds
+  up to a random swing of about -30% to +43% in final money. The actual lead is +1.0% (0.03 swings).
+
+A. three random funds, same number of swaps each month (20000 tries)
+  final money: middle $564, 5% to 95% $368 to $872
+  as much money as the rule: 22.7%; more than SPY: 23.7%
+  worst drop: middle -55%, 5% to 95% -65% to -45%
+  worst drop as small as the rule's: 5.4%; smaller than SPY's: 54.0%
+  both as much money and as small a drop: 2.7%
+    2007-09 crash: rule -43%, middle random -54%; random did as well in 4% (first 5000 tries)
+    2020 crash: rule -30%, middle random -38%; random did as well in 5% (first 5000 tries)
+    2022 crash: rule -5%, middle random -15%; random did as well in 10% (first 5000 tries)
+
+B. the rule's pattern, fund names shuffled (5000 tries)
+  final money: middle $566, 5% to 95% $375 to $848
+  as much money as the rule: 21.9%; more than SPY: 23.0%
+  worst drop: middle -55%, 5% to 95% -63% to -46%
+  worst drop as small as the rule's: 3.4%; smaller than SPY's: 51.2%
+  both as much money and as small a drop: 1.6%
+
+C. the rule's picks, slid to other months (234 tries)
+  final money: middle $572, 5% to 95% $370 to $2187
+  as much money as the rule: 27.4%; more than SPY: 28.6%
+  worst drop: middle -56%, 5% to 95% -65% to -43%
+  worst drop as small as the rule's: 11.1%; smaller than SPY's: 47.9%
+  both as much money and as small a drop: 8.1%
+
+Is the smaller worst drop one crash? Restart after 2009-03-09 and look again
+  from 2009-04-01: money rule $1015, SPY $1279, equal $1161; worst drop rule -30.3%, SPY -33.7%, equal -38.1%
+  random funds with a worst drop as small as the rule's: 5%; with as much money: 51%
+  2007-09 crash in pieces: rule, SPY, all ten
+    2007-10-09 to 2008-05-20:  +4.0%,  -8.4%,  -4.6%
+    2008-05-20 to 2008-09-30: -22.8%, -17.4%, -17.8%
+    2008-09-30 to 2009-03-09: -29.6%, -40.8%, -41.4%
+  day-to-day swings, yearly rate: rule 18.8%, SPY 19.7%, all ten 18.9%
