@@ -103,7 +103,7 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `skeptic/step2/blind_test.py` | The Skeptic's own version of the backtest. |
 | `skeptic/step2/attack_test.py` | The Skeptic's attacks on our claims. |
 | `skeptic/step2/report.md` | What the Skeptic concluded. |
-| `RULES.md` | Every rule we have tried, each written down before its test. |
+| `RULES.md` | Every rule we have tried, and how each one did. |
 | `trade.py` | Works out the practice orders for the step 5 account. Sends nothing unless told to. |
 | `alpaca.py` | Talks to Alpaca's paper trading account. |
 | `check_trade.py` | Tries to make `trade.py` do something dangerous, using a made-up account. |
