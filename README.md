@@ -2,6 +2,36 @@
 
 A small project for learning about markets, and about working with an AI agent, using real prices and no real money.
 
+## What four rules taught us
+
+**We tested four well-known trading rules on real prices, and none of them clearly beat buying SPY, a fund of about 500 large US companies, and leaving it alone.** Three lost badly and one tied.
+
+| Rule | Years | $100 became | Same $100 in SPY | Worst drop, rule and SPY | Beat this share of random versions |
+|---|---|---|---|---|---|
+| 1. [Own SPY only while it is above its 200-day average](#step-2-does-a-simple-rule-beat-doing-nothing) | 2016-2026 | $248 | **$402** | -24%, -34% | 13% |
+| 2. [Own the three strongest sectors](#step-4-ride-the-strongest-sectors) | 2007-2026 | $690 | $683 | -46%, -55% | 77% |
+| 3. [Buy SPY after three down days](#step-6-buy-the-dip) | 1993-2026 | $262 | **$2,990** | -35%, -55% | 98.9% |
+| 4. [Buy big companies after a big jump](#step-7-follow-the-big-jump) | 2010-2026 | $225 | **$873** | -27%, -34% | 71.8% |
+
+Compare each rule with SPY on its own row, because the years differ. A random version trades in a similar pattern but leaves the days or the picks to chance. How that was done differs by rule, so the last column is a rough guide.
+
+**What we learned about markets**
+
+- **Waiting in cash is expensive.** Rules 1, 3 and 4 all spent time in cash while the market climbed. Rule 3 owned SPY only 25% of the time. Rule 2 was always invested, and it is the only one that kept up.
+- **Making money is not the same as skill.** Rule 4 more than doubled its money, but picking stocks at random on the same mornings typically made $202.
+- **Beating luck is not the same as beating SPY.** Rule 3 did better than almost every version that bought on random days, though much less so after 2010. Holding SPY still made 11 times as much, and trading costs took more than half of the rule's final money.
+- **Smaller drops were the best thing we found.** Rule 2 fell less than SPY in the 2008, 2020 and 2022 crashes, and only about 1 random try in 20 had as small a worst drop. Three crashes make that a hint, not proof.
+
+**What we learned about testing**
+
+- **A one-day mistake can fake a win.** Let rule 1 use a closing price that morning, before it exists, and its $248 becomes $479. The same kind of slip turns rule 4's $225 into $1,136. Both would then "beat" SPY.
+- **Good results can hang on one small choice.** Rule 1's win on Nvidia disappears with a 210-day average. Rule 2 loses to SPY if each trade costs 0.11% instead of 0.1%.
+- **Checks need checking too.** A second AI agent, [the Skeptic](#step-3-the-skeptic), rebuilt every test from the rule in words, and its numbers agreed with ours. Then it found 37 ways to break our code that our own checks missed. The checks now catch all 37.
+
+**What we still don't know.** All of this uses one free source of prices, in a mostly rising market, and leaves out taxes and interest on cash. Rule 2 now runs in [a practice account](#step-5-paper-trading) with pretend money, to see how it does on days nobody has seen yet.
+
+## The steps
+
 - **Step 1:** download real daily stock prices and chart them.
 - **Step 2:** test one simple trading rule on those prices, which is called a backtest. [Jump to it](#step-2-does-a-simple-rule-beat-doing-nothing).
 - **Step 3:** have a second agent, the Skeptic, try to prove that test wrong. [Jump to it](#step-3-the-skeptic).
@@ -10,7 +40,7 @@ A small project for learning about markets, and about working with an AI agent, 
 - **Step 6:** test a third rule, buying the dip. [Jump to it](#step-6-buy-the-dip).
 - **Step 7:** test a fourth rule, following big jumps in big companies. [Jump to it](#step-7-follow-the-big-jump).
 
-Every rule we try is listed in [RULES.md](RULES.md), written down before it is tested.
+Every rule we try is listed in [RULES.md](RULES.md). From the second rule on, each was saved there before it was tested.
 
 ## Step 1: real prices
 
