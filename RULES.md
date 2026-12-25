@@ -8,6 +8,7 @@ From rule 2 on, each rule is written here before it is tested, so nobody can qui
 | 2 | Ride the strongest: own the three sector funds that rose most in the past year | 4 | A tie. $690 against $683 for SPY, which luck easily explains. Its worst drop was smaller, 46% against 55% |
 | 3 | Buy the dip: buy SPY after three lower closes in a row, sell five trading days later | 6 | Lost badly to holding SPY, $262 against $2,990. It did beat 98.9% of random versions, just over the 98.3% bar, but that pass is fragile |
 | 4 | Follow the big jump: buy a big company's stock after it beats SPY by 8 points in a day, sell 42 trading days later | 7 | Lost badly to holding SPY, $225 against $873. It ended ahead of the middle random version ($202) but beat only 71.8% of them, far under the 98.75% bar |
+| 5 | Ride the strongest countries: rule 2 again, on 17 country funds | 8 | Lost to owning all 17 equally, $478 against $744, and to SPY, $1,621. It beat 71% of one set of random versions and 33% of the fairer one, far under the 99% bar. Its worst drop was no smaller, 64% against 62% |
 
 ## Rule 2: ride the strongest
 
@@ -104,3 +105,43 @@ XLK (tech), XLE (energy), XLV (health care), XLF (banks and finance), XLI (indus
 **Decided in advance.** The same rule is also run on our own stocks from step 1, as a side note that does not count, because we picked them knowing they had done well. The Skeptic will try other settings, such as smaller and bigger jumps and shorter and longer holds. Those never replace the rule above.
 
 **Miles's guess, before the test:** it does not beat SPY, and it does not beat random stocks.
+
+## Rule 5: ride the strongest countries
+
+**The idea.** Rule 2 tied with SPY and had a smaller worst drop. That could be luck, and testing it again on the same ten funds can't tell us. So this is the same rule with nothing changed except the funds. If strong things really do stay strong, it should work on countries too.
+
+**The choices.** The 17 single-country funds that launched together in March 1996, then called WEBS and now part of iShares. Using the whole group means nobody hand-picks winners:
+
+EWA (Australia), EWO (Austria), EWK (Belgium), EWC (Canada), EWQ (France), EWG (Germany), EWH (Hong Kong), EWI (Italy), EWJ (Japan), EWM (Malaysia), EWW (Mexico), EWN (Netherlands), EWS (Singapore), EWP (Spain), EWD (Sweden), EWL (Switzerland), EWU (United Kingdom).
+
+**When to decide, what to buy and what it costs.** Exactly as in rule 2: after the last trading day of each month, rank them by their rise over 12 months with dividends counted, own the top three equally from the next morning's open, and pay 0.1% of every dollar bought or sold.
+
+**When it starts.** The funds began trading on March 18, 1996, so the first year of history runs from the end of March 1996 to the end of March 1997. The first purchase is on April 1, 1997. Everything is measured from there to the last finished day.
+
+**What it has to beat.** Over the same days, with the same costs:
+
+1. **Owning all 17 equally,** reset at every month's first open. This is the main one, because it shows whether picking the strongest helps.
+2. **Picking three at random.** Make 10,000 random versions that own three random funds and choose again every month.
+3. **Holding SPY.** This is reported, but losing to it does not sink the idea by itself, because the US beat most countries over these years.
+
+**What counts as a win.** Ending with more money than all 17 equally, and beating luck.
+
+**What counts as more than luck.** This is the fifth rule we have tried, so the bar is beating 99 in 100 random versions (a 5% chance of luck, split five ways).
+
+**A stricter version of the random test,** added before any result was seen. Choosing three new funds every month means far more trading than the rule does, so those versions pay far more in costs. That alone could make the rule look clever. So there is a second set of 10,000 that starts with three random funds and then swaps as many as the rule swapped, in the same months. The rule has to beat 99 in 100 of both sets.
+
+**The worst drop.** Compared with all 17 equally. "Much smaller" means at least 10 percentage points smaller. This is a separate question and does not decide the win.
+
+**A fault in the prices,** found and settled before any result was seen. Yahoo lists some dividends twice, months apart, which makes those funds look better than they were. The official returns that iShares reported for ten of the 17 funds in [2004](https://www.sec.gov/Archives/edgar/data/930667/000119312504189595/dncsr.htm) and [2005](https://www.sec.gov/Archives/edgar/data/930667/000119312505101030/dncsrs.htm) match Yahoo's only when the extra ones are left out. These 24 are removed:
+
+- **December 16, 2003:** all 13 dividends listed that day. Each is a rounded copy of the one from December 2002.
+- **December 20, 2000:** Austria, France, Italy, Japan, the Netherlands, Spain, Sweden and Switzerland. All but Sweden's are rounded copies of that year's earlier dividends. Sweden's is not a clear copy, but its official return only fits without it.
+- **December 22, 1998:** Austria, Belgium and Switzerland. Each is a rounded copy of an August dividend.
+
+The result will also be shown with Yahoo's prices left as they are.
+
+**Known limits.** Big crashes hit most countries at once, and hit the US too, so this is a fairer test than reusing the sector funds but not a completely separate one. In the early years some of these funds hardly traded, so their opening prices may be old ones.
+
+**Decided in advance.** The Skeptic will try other settings, such as owning two or four funds and looking back 6 or 9 months. Those never replace the rule above.
+
+**Miles's guess, before the test:** it beats owning all 17 equally but does not beat SPY, and its worst drop is much smaller than all 17's.
