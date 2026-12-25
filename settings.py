@@ -56,6 +56,15 @@ DOWN_DAYS = 3                 # buy after this many lower closes in a row
 HOLD_DAYS = 5                 # sell this many trading days after buying
 RANDOM_TRIES = 10_000         # how many random versions to compare the rule with
 
+# Step 7: follow the big jump. The full rule is written out in RULES.md.
+JUMP_LIST = ROOT / "sp100_2010.csv"   # the S&P 100 as it stood in January 2010
+JUMP_START = "2009-12-01"             # a little early, because a jump is measured from the day before
+JUMP_FIRST_BUY = "2010-01-05"         # the open after the first possible signal
+JUMP_DATA = DATA / "sp100"            # a separate folder, because it holds about 100 stocks
+JUMP = 0.08                           # buy after beating SPY by this much in one day
+JUMP_HOLD_DAYS = 42                   # sell this many trading days after buying
+PLACES = 10                           # own at most this many at once, each a tenth of the account
+
 # Step 5: paper trading, which is practice money only.
 SPARE_CASH = 0.01         # keep 1% back, because the opening price is not known in advance
 BIGGEST_BUY = 0.40        # refuse to buy more than this share of the account in one order

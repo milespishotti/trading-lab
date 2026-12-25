@@ -1,0 +1,103 @@
+ticker,name,yahoo,prices,from,until,note
+AA,Alcoa,AA,yes,,2016-10-31,The original Alcoa. It renamed itself Arconic and later Howmet when it split in two on November 1 2016
+AA,Alcoa,HWM,yes,2016-11-01,,The same company after the split
+AAPL,Apple,AAPL,yes,,,
+ABT,Abbott Laboratories,ABT,yes,,,
+AEP,American Electric Power,AEP,yes,,,
+ALL,Allstate,ALL,yes,,,
+AMGN,Amgen,AMGN,yes,,,
+AMZN,Amazon,AMZN,yes,,,
+AVP,Avon Products,,no,,,Bought by Natura in 2020
+AXP,American Express,AXP,yes,,,
+BA,Boeing,BA,yes,,,
+BAC,Bank of America,BAC,yes,,,
+BAX,Baxter,BAX,yes,,,
+BHI,Baker Hughes,BKR,yes,,,Now Baker Hughes under BKR
+BK,Bank of New York Mellon,BNY,yes,,,Now under BNY
+BMY,Bristol-Myers Squibb,BMY,yes,,,
+BNI,Burlington Northern Santa Fe,,no,,,Bought by Berkshire Hathaway in February 2010
+C,Citigroup,C,yes,,,
+CAT,Caterpillar,CAT,yes,,,
+CL,Colgate-Palmolive,CL,yes,,,
+CMCSA,Comcast,CMCSA,yes,,,
+COF,Capital One,COF,yes,,,
+COP,ConocoPhillips,COP,yes,,,
+COST,Costco,COST,yes,,,
+COV,Covidien,,no,,,Bought by Medtronic in 2015
+CPB,Campbell Soup,CPB,yes,,,
+CSCO,Cisco,CSCO,yes,,,
+CVS,CVS Caremark,CVS,yes,,,
+CVX,Chevron,CVX,yes,,,
+DD,DuPont,,no,,,Merged with Dow Chemical in 2017. The history Yahoo shows under DD is Dow Chemical's
+DELL,Dell,,no,,,Taken private in 2013. Yahoo's DELL starts in 2016
+DIS,Disney,DIS,yes,,,
+DOW,Dow Chemical,DD,yes,,,"Yahoo keeps Dow Chemical's history under DD, the ticker it took when it merged with DuPont in 2017"
+DVN,Devon Energy,DVN,yes,,,
+EMC,EMC,,no,,,Bought by Dell in 2016. The ticker now belongs to a fund
+ETR,Entergy,ETR,yes,,,
+EXC,Exelon,EXC,yes,,,
+F,Ford,F,yes,,,
+FCX,Freeport-McMoRan,FCX,yes,,,
+FDX,FedEx,FDX,yes,,,
+GD,General Dynamics,GD,yes,,,
+GE,General Electric,GE,yes,,,
+GILD,Gilead,GILD,yes,,,
+GOOG,Google,GOOG,yes,,,
+GS,Goldman Sachs,GS,yes,,,
+HAL,Halliburton,HAL,yes,,,
+HD,Home Depot,HD,yes,,,
+HNZ,Heinz,,no,,,Bought by Berkshire Hathaway and 3G in 2013
+HON,Honeywell,HON,yes,,,
+HPQ,Hewlett-Packard,HPQ,yes,,,
+IBM,IBM,IBM,yes,,,
+INTC,Intel,INTC,yes,,,
+JNJ,Johnson & Johnson,JNJ,yes,,,
+JPM,JPMorgan Chase,JPM,yes,,,
+KFT,Kraft Foods,MDLZ,yes,,,Renamed Mondelez in 2012
+KO,Coca-Cola,KO,yes,,,
+LMT,Lockheed Martin,LMT,yes,,,
+LOW,Lowe's,LOW,yes,,,
+MA,Mastercard,MA,yes,,,
+MCD,McDonald's,MCD,yes,,,
+MDT,Medtronic,MDT,yes,,,
+MET,MetLife,MET,yes,,,
+MMM,3M,MMM,yes,,,
+MO,Altria,MO,yes,,,
+MON,Monsanto Company,,no,,,Bought by Bayer in 2018
+MRK,Merck,MRK,yes,,,
+MS,Morgan Stanley,MS,yes,,,
+MSFT,Microsoft,MSFT,yes,,,
+NKE,Nike,NKE,yes,,,
+NOV,National Oilwell Varco,NOV,yes,,,
+NSC,Norfolk Southern,NSC,yes,,,
+NWSA,News Corp,,no,,,Became 21st Century Fox in 2013 and was bought by Disney in 2019. Yahoo's NWSA is the newspaper company it split off
+NYX,NYSE Euronext,,no,,,Bought by ICE in 2013
+ORCL,Oracle,ORCL,yes,,,
+OXY,Occidental Petroleum,OXY,yes,,,
+PEP,PepsiCo,PEP,yes,,,
+PFE,Pfizer,PFE,yes,,,
+PG,Procter & Gamble,PG,yes,,,
+PM,Philip Morris International,PM,yes,,,
+QCOM,Qualcomm,QCOM,yes,,,
+RF,Regions Financial,RF,yes,,,
+RTN,Raytheon,,no,,,Merged into United Technologies in 2020
+S,Sprint Nextel,,no,,,Merged into T-Mobile in 2020. The ticker now belongs to SentinelOne
+SLB,Schlumberger,SLB,yes,,,
+SLE,Sara Lee,,no,,,Became Hillshire Brands and was bought by Tyson in 2014. The ticker now belongs to another company
+SO,Southern Company,SO,yes,,,
+T,AT&T,T,yes,,,
+TGT,Target,TGT,yes,,,
+TWX,Time Warner,,no,,,Bought by AT&T in 2018
+TXN,Texas Instruments,TXN,yes,,,
+UNH,UnitedHealth,UNH,yes,,,
+UPS,UPS,UPS,yes,,,
+USB,US Bancorp,USB,yes,,,
+UTX,United Technologies,RTX,yes,,,Merged with Raytheon in 2020 and renamed RTX
+VZ,Verizon,VZ,yes,,,
+WAG,Walgreens,,no,,,Became Walgreens Boots Alliance and was taken private in 2025
+WFC,Wells Fargo,WFC,yes,,,
+WMB,Williams Companies,WMB,yes,,,
+WMT,Walmart,WMT,yes,,,
+WY,Weyerhaeuser,WY,yes,,,
+XOM,ExxonMobil,XOM,yes,,,
+XRX,Xerox,XRX,yes,,,
