@@ -474,7 +474,7 @@ It wrote its own version first, without seeing Claude's code or results, and got
 - **One version passed the 99% bar, and I don't trust it.** It owns five funds, looks back nine months and ignores the latest month. With 50 tries, luck gives some version a score that high 9% of the time, and since June 2007 this one lost to all 17.
 - **Two of the claims on this page were too strong.** An earlier draft said the rule "worked for ten years and then stopped", and that this was simply evidence against the sector rule. Both are now reworded, and so is the part about the dividends.
 
-**Fixed since the report:** it lists 14 ways to break the test that `check_countries.py` missed. The checks now catch all 14, and the saved `attack_results.txt` is from a rerun after that fix.
+**Fixed since the report:** it lists 14 ways to break the test that `check_countries.py` missed. The checks now catch all 14, and the saved `attack_results.txt` is from a rerun after that fix. It says NOT FOUND for one README sentence, about the 24 dividends, because that is one I reworded.
 
 **Check it without reading the code**
 
