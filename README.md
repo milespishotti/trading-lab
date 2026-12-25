@@ -1,10 +1,28 @@
 # trading-lab
 
-A small project for learning about markets, and about working with an AI agent, using real prices and no real money.
+I used Claude Code to build and test trading rules on real stock prices, with no real money. I wanted to learn three things: how to work with AI agents, how markets work, and how to trust a system without understanding every line of its code.
 
-## What four rules taught us
+## How I used Claude
 
-**We tested four well-known trading rules on real prices, and none of them clearly beat buying SPY, a fund of about 500 large US companies, and leaving it alone.** Three lost badly and one tied.
+| Who | What they did |
+|---|---|
+| **Me** | Set the goals, picked each rule from ideas Claude suggested, guessed the result before each test, and decided what got merged |
+| **Claude** | Explained the ideas, wrote the code, charts and checks, ran the tests, and drafted this page |
+| **The Skeptic,** a second Claude agent | Rebuilt each test without seeing the first one's code, then tried to prove it wrong |
+
+**What worked for me**
+
+- **I asked for the plan first.** Before the bigger pieces, I had Claude explain what it would build and why, and I only said go once it made sense.
+- **I guessed before I saw results.** From the second rule on, the exact rule and my guess were also saved in [RULES.md](RULES.md) before the test, so neither could be adjusted afterwards.
+- **I had one agent check another.** The Skeptic had no stake in the first answer being right. It found 37 ways to break the code that Claude's own checks missed. The checks now catch all 37.
+- **I made testing come before merging.** Claude's first instructions had me merge a change and then test it. I questioned that order, and testing has come first since. Each change arrives as a pull request with steps to try on my own PC.
+- **I used checks that don't need the code.** Each test has a small example I can redo on paper, and a way to break it on purpose to see whether the checks notice.
+
+**Claude was not always right.** The numbers held up, but the Skeptic found conclusions that were too strong, including a wrong main reason for how the first rule did after the 2020 crash. I had Claude fix those.
+
+## What four rules taught me
+
+**I tested four well-known trading rules, and none of them clearly beat buying SPY, a fund of about 500 large US companies, and leaving it alone.** Three lost badly and one tied.
 
 | Rule | Years | $100 became | Same $100 in SPY | Worst drop, rule and SPY | Beat this share of random versions |
 |---|---|---|---|---|---|
@@ -15,24 +33,24 @@ A small project for learning about markets, and about working with an AI agent, 
 
 Compare each rule with SPY on its own row, because the years differ. A random version trades in a similar pattern but leaves the days or the picks to chance. How that was done differs by rule, so the last column is a rough guide.
 
-**What we learned about markets**
+**What I learned about markets**
 
 - **Waiting in cash is expensive.** Rules 1, 3 and 4 all spent time in cash while the market climbed. Rule 3 owned SPY only 25% of the time. Rule 2 was always invested, and it is the only one that kept up.
 - **Making money is not the same as skill.** Rule 4 more than doubled its money, but picking stocks at random on the same mornings typically made $202.
 - **Beating luck is not the same as beating SPY.** Rule 3 did better than almost every version that bought on random days, though much less so after 2010. Holding SPY still made 11 times as much, and trading costs took more than half of the rule's final money.
-- **Smaller drops were the best thing we found.** Rule 2 fell less than SPY in the 2008, 2020 and 2022 crashes, and only about 1 random try in 20 had as small a worst drop. Three crashes make that a hint, not proof.
+- **Smaller drops were the best thing I found.** Rule 2 fell less than SPY in the 2008, 2020 and 2022 crashes, and only about 1 random try in 20 had as small a worst drop. Three crashes make that a hint, not proof.
 
-**What we learned about testing**
+**What I learned about testing**
 
 - **A one-day mistake can fake a win.** Let rule 1 use a closing price that morning, before it exists, and its $248 becomes $479. The same kind of slip turns rule 4's $225 into $1,136. Both would then "beat" SPY.
 - **Good results can hang on one small choice.** Rule 1's win on Nvidia disappears with a 210-day average. Rule 2 loses to SPY if each trade costs 0.11% instead of 0.1%.
-- **Checks need checking too.** A second AI agent, [the Skeptic](#step-3-the-skeptic), rebuilt every test from the rule in words, and its numbers agreed with ours. Then it found 37 ways to break our code that our own checks missed. The checks now catch all 37.
+- **Matching numbers are not enough.** [The Skeptic](#step-3-the-skeptic) got the same results as Claude on every rule, and still found claims that were shaky and checks that could be fooled.
 
-**What we still don't know.** All of this uses one free source of prices, in a mostly rising market, and leaves out taxes and interest on cash. Rule 2 now runs in [a practice account](#step-5-paper-trading) with pretend money, to see how it does on days nobody has seen yet.
+**What I still don't know.** All of this uses one free source of prices, in a mostly rising market, and leaves out taxes and interest on cash. Rule 2 now runs in [a practice account](#step-5-paper-trading) with pretend money, to see how it does on days nobody has seen yet.
 
 ## The steps
 
-- **Step 1:** download real daily stock prices and chart them.
+- **Step 1:** have Claude download real daily stock prices and chart them.
 - **Step 2:** test one simple trading rule on those prices, which is called a backtest. [Jump to it](#step-2-does-a-simple-rule-beat-doing-nothing).
 - **Step 3:** have a second agent, the Skeptic, try to prove that test wrong. [Jump to it](#step-3-the-skeptic).
 - **Step 4:** test a second rule, owning the strongest parts of the market. [Jump to it](#step-4-ride-the-strongest-sectors).
@@ -40,7 +58,7 @@ Compare each rule with SPY on its own row, because the years differ. A random ve
 - **Step 6:** test a third rule, buying the dip. [Jump to it](#step-6-buy-the-dip).
 - **Step 7:** test a fourth rule, following big jumps in big companies. [Jump to it](#step-7-follow-the-big-jump).
 
-Every rule we try is listed in [RULES.md](RULES.md). From the second rule on, each was saved there before it was tested.
+Every rule I try is listed in [RULES.md](RULES.md).
 
 ## Step 1: real prices
 
@@ -101,9 +119,9 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `check_backtest.py` | Tries to catch the backtest cheating or getting its sums wrong. |
 | `.claude/agents/skeptic.md` | The Skeptic's instructions, in plain English. |
 | `skeptic/step2/blind_test.py` | The Skeptic's own version of the backtest. |
-| `skeptic/step2/attack_test.py` | The Skeptic's attacks on our claims. |
+| `skeptic/step2/attack_test.py` | The Skeptic's attacks on the step 2 claims. |
 | `skeptic/step2/report.md` | What the Skeptic concluded. |
-| `RULES.md` | Every rule we have tried, and how each one did. |
+| `RULES.md` | Every rule I have tried, and how each one did. |
 | `trade.py` | Works out the practice orders for the step 5 account. Sends nothing unless told to. |
 | `alpaca.py` | Talks to Alpaca's paper trading account. |
 | `check_trade.py` | Tries to make `trade.py` do something dangerous, using a made-up account. |
@@ -141,7 +159,7 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 ## Things to keep in mind
 
 - The $100 chart starts on August 25, 2021, Rocket Lab's first day under its own name. Before that, its price history belongs to the shell company it merged with, so the code drops it.
-- We picked these companies already knowing some did very well. The chart does not show that picking stocks like these works. This is called hindsight or survivorship bias, and it matters in step 2.
+- I chose defense, space and tech because I know those companies, and they were picked already knowing some had done very well. The chart does not show that picking stocks like these works. This is called hindsight or survivorship bias, and it matters in step 2.
 - Yahoo's price feed is free and needs no account, but it isn't an official product and could change or stop.
 
 ## Step 2: does a simple rule beat doing nothing?
@@ -165,6 +183,8 @@ What $100 became by December 23, 2026:
 | MSFT | Oct 2016 | $644 | **$902** | -26% | -37% | 71 |
 | PLTR | Jul 2021 | **$1,100** | $990 | -48% | -79% | 29 |
 
+**My guess before the test:** it would not beat buy and hold, except maybe after the recent crashes. That was right for SPY, and Nvidia was the crash exception.
+
 **What happened**
 
 - **The rule made less money on six of the eight.** It won on Nvidia and Palantir.
@@ -186,24 +206,24 @@ What $100 became by December 23, 2026:
 
 **What this does not prove**
 
-- We picked these stocks already knowing how they did, so a win on Nvidia or Palantir says little about the next stock.
+- These stocks were picked already knowing how they did, so a win on Nvidia or Palantir says little about the next stock.
 - It is one rule over one stretch of history, and mostly a rising one.
 - Taxes are left out, and selling often usually means paying them sooner. Interest on the cash is left out too, which is slightly unfair to the rule.
 
 ## Step 3: the Skeptic
 
-The Skeptic is an agent whose only job is to prove a backtest wrong. **[Read its report on step 2](skeptic/step2/report.md).**
+The Skeptic is a second Claude agent whose only job is to prove a backtest wrong. I wanted one because the agent that built a test is a poor judge of it. **[Read its report on step 2](skeptic/step2/report.md).**
 
-It worked in two jobs, each started fresh with no memory of our conversation:
+It worked in two jobs, each started fresh with no memory of my conversations with Claude:
 
-1. **Blind.** It got the rule in words and the prices, and was told not to open our code or results. It wrote its own backtest.
-2. **Attack.** It got our code and our claims, and tried to break each one.
+1. **Blind.** It got the rule in words and the prices, and was told not to open the first agent's code or results. It wrote its own backtest.
+2. **Attack.** It got that code and the claims on this page, and tried to break each one.
 
 It reports problems and is told not to fix them. Its report describes step 2 as it was when the Skeptic read it.
 
 **Fixed since the report:** the explanation of the 2020 crash, and the two kinds of cheating that `check_backtest.py` missed. So section 8 of `attack_test.py` now says FAIL for every kind of cheating it tries, where the saved `attack_results.txt` still shows two as PASS.
 
-**The blind job was not perfectly blind.** The project's saved notes reached it by accident, and they held our results for SPY, Nvidia and Palantir. Its matches on the other five stocks are the stronger evidence.
+**The blind job was not perfectly blind.** The project's saved notes reached it by accident, and they held the results for SPY, Nvidia and Palantir. Its matches on the other five stocks are the stronger evidence.
 
 **Use it on another rule.** Open this folder in Claude Code and ask: "Use the skeptic agent on my new backtest. The rule is ..., the prices are in `data`, and it should save its work in `skeptic/step5`." To keep the first job blind, give it only the rule and the prices, then ask for the second job separately.
 
@@ -223,17 +243,19 @@ What $100 became from June 1, 2007 to December 23, 2026:
 | SPY, buy and hold | $683 | 10.3% | -55% |
 | All ten funds equally | $649 | 10.0% | -54% |
 
+**My guess before the test:** the worst drop would be smaller than SPY's, but the rule would not beat SPY. The first half was right, and the second was off by $7.
+
 **What happened**
 
-- **On money it was a tie.** The rule finished $7 ahead of SPY after 19 years, which is about 1%. By the test we set in advance it won, but a gap that small is not evidence that it works.
+- **On money it was a tie.** The rule finished $7 ahead of SPY after 19 years, which is about 1%. By the test set in advance it won, but a gap that small is not evidence that it works.
 - **The win is recent.** The rule was behind SPY from March 2023 until October 12, 2026, and was behind on more than half of all days.
 - **Its worst drop was smaller,** 46% against 55%, both ending on March 9, 2009. It also fell less than SPY in the 2020 and 2022 crashes. In 2022 it owned energy all year, and gained 8% while SPY lost 18%.
 - **It paid for that in the good years.** From the 2009 low to September 2021 the rule grew $100 to $495, and SPY to $848.
-- **It leans on a few funds.** Without ITA, the defense fund we added by hand, the rule made $613. That is less than SPY, and slightly less than owning the other nine equally ($618). It also loses to SPY without tech ($495), energy ($552) or everyday goods ($647).
+- **It leans on a few funds.** Without ITA, the defense fund added by hand because I like defense, the rule made $613. That is less than SPY, and slightly less than owning the other nine equally ($618). It also loses to SPY without tech ($495), energy ($552) or everyday goods ($647).
 
 **What the Skeptic found**
 
-It wrote its own version first, without seeing our code or results, and got the same numbers. Then it attacked ours. **[Read its report](skeptic/step4/report.md).**
+It wrote its own version first, without seeing Claude's code or results, and got the same numbers. Then it attacked Claude's version. **[Read its report](skeptic/step4/report.md).**
 
 - **The $7 win means nothing.** Picking three funds at random, with the same number of swaps, beat SPY in 24% of 20,000 tries. If each trade cost 0.11% instead of 0.1%, SPY would win.
 - **The setting matters too much.** Looking back 8, 9 or 11 months also beat SPY. Looking back 10 or 13 months lost to it.
@@ -250,11 +272,11 @@ It wrote its own version first, without seeing our code or results, and got the 
 
 - It is one stretch of history, with only a few big crashes in it.
 - Taxes are left out. The rule swaps funds about eight times a year, so in a normal account it would owe tax far sooner than someone holding SPY.
-- This is the second rule we have tried. The more we try, the likelier one wins by luck.
+- This is the second rule I have tried. The more I try, the likelier one wins by luck.
 
 ## Step 5: paper trading
 
-`trade.py` follows the step 4 rule in an [Alpaca](https://alpaca.markets) paper account, which holds pretend money at real prices. No AI makes any decision. It uses the same `decide()` function that was tested in step 4.
+`trade.py` follows the step 4 rule in an [Alpaca](https://alpaca.markets) paper account, which holds pretend money at real prices. Claude wrote it, but no AI makes any decision when it runs. It uses the same `decide()` function that was tested in step 4.
 
 **What happens on its own**
 
@@ -264,9 +286,9 @@ It wrote its own version first, without seeing our code or results, and got the 
 
 **Where to look**
 
-- [The log](../../blob/paper-log/log.csv) appears after the first evening run. It has one line per day: what it did, why, and what the same money would be worth in SPY. It lives on its own branch, called `paper-log`, so your copy of `main` never changes by itself.
+- [The log](../../blob/paper-log/log.csv) appears after the first evening run. It has one line per day: what it did, why, and what the same money would be worth in SPY. It lives on its own branch, called `paper-log`, so my copy of `main` never changes by itself.
 - The **Actions** tab has everything each run printed.
-- If a run fails, it opens an issue called "Paper trading needs a look" and assigns it to you.
+- If a run fails, it opens an issue called "Paper trading needs a look" and assigns it to me.
 
 **Turn it off**
 
@@ -287,7 +309,7 @@ On that same page, **Run workflow** gives three choices:
 - the account holds something the rule never buys, or has an order it did not place
 - the market is open or about to open
 
-**Your keys** live in GitHub's Secrets page, not in the code. This repository is public, so anyone can read the log and what each run printed. Neither ever includes the keys.
+**My keys** live in GitHub's Secrets page, not in the code. This repository is public, so anyone can read the log and what each run printed. Neither ever includes the keys.
 
 **How it differs from the step 4 test**
 
@@ -313,16 +335,18 @@ What $100 became from February 4, 1993 to December 23, 2026:
 
 The random versions trade as often as the rule and pay the same costs, but buy on random days.
 
+**My guess before the test:** it would not beat holding SPY, but it would beat buying on random days. Both were right.
+
 **What happened**
 
 - **It lost badly to holding SPY,** even with no costs. It owned SPY only 25% of the time, so its money sat still for most of the climb.
-- **It beat buying on random days.** It finished ahead of 98.9% of the random versions. The bar we set in advance was 98.3%, so it passed. That pass is fragile, as the Skeptic shows below.
+- **It beat buying on random days.** It finished ahead of 98.9% of the random versions. The bar set in advance was 98.3%, so it passed. That pass is fragile, as the Skeptic shows below.
 - **Dips did help.** SPY rose 0.46% in the average trade, against 0.23% over any five trading days.
 - **Costs took more than half of the final money.** Each trade costs 0.2% to get in and out, out of an average gain of 0.46%. With 421 trades, that turned $609 into $262.
 
 **What the Skeptic found**
 
-It wrote its own version first, without seeing our code or results, and got the same numbers. Then it attacked ours. **[Read its report](skeptic/step6/report.md).**
+It wrote its own version first, without seeing Claude's code or results, and got the same numbers. Then it attacked Claude's version. **[Read its report](skeptic/step6/report.md).**
 
 - **Losing to SPY is solid.** It tried 80 versions of the rule, with two to five lower closes and holds of 1 to 20 days. After costs, none beat holding.
 - **Beating random days is real over the whole period, but faded.** The rule beat 98.7% of random versions in the first half and 81.7% in the second. If the test started in 2013, dips would have shown no edge at all.
@@ -339,16 +363,16 @@ It wrote its own version first, without seeing our code or results, and got the 
 **What this does not prove**
 
 - It is one fund over one stretch of history, and mostly a rising one.
-- Much of the edge comes from the 1990s, and we have no second source to check those opening prices.
+- Much of the edge comes from the 1990s, and I have no second source to check those opening prices.
 - Cash earns nothing here. In real life it would earn some interest, which would help the rule against holding but not against random days, because both sit in cash equally long.
 - Taxes are left out, and this rule would owe them every year.
-- This is the third rule we have tried. The more we try, the likelier one looks good by luck.
+- This is the third rule I have tried. The more I try, the likelier one looks good by luck.
 
 ## Step 7: follow the big jump
 
 **The rule:** when a big company's stock beats SPY by 8 points or more in one day, buy it at the next morning's open and sell 42 trading days later, which is about two months. Put a tenth of the account in each, up to ten at once. The exact wording is in [RULES.md](RULES.md), saved before the test was run.
 
-**The companies:** the S&P 100 as it stood in January 2010, from [the Wikipedia page of January 12, 2010](https://en.wikipedia.org/w/index.php?title=S%26P_100&oldid=337347752). We could not pick winners with hindsight, because the list was fixed before the test begins. That page lists 101 names, so one is probably a mistake, and we kept them all.
+**The companies:** the S&P 100 as it stood in January 2010, from [the Wikipedia page of January 12, 2010](https://en.wikipedia.org/w/index.php?title=S%26P_100&oldid=337347752). Nobody could pick winners with hindsight, because the list was fixed before the test begins. That page lists 101 names, so one is probably a mistake, and all of them were kept.
 
 ![The rule against holding SPY and against random stocks](charts/jump.png)
 
@@ -362,6 +386,8 @@ What $100 became from January 5, 2010 to December 23, 2026:
 
 The random versions buy on the same mornings as the rule, with the same size, holding time and costs, but pick any company on the list.
 
+**My guess before the test:** it would beat neither SPY nor random stocks. I was right about SPY. It did finish a little ahead of the middle random version, but not by enough to rule out luck.
+
 **What happened**
 
 - **It lost badly to holding SPY.** Big jumps are rare in big companies, so on an average day it owned only 3.4 of its 10 places and the rest of the money sat in cash.
@@ -372,14 +398,14 @@ The random versions buy on the same mornings as the rule, with the same size, ho
 **What is missing**
 
 - **15 of the 101 companies have no free prices,** mostly because they were bought by another company. [The list](sp100_2010.csv) says what happened to each.
-- **We can't say how much that matters.** A stock often jumps on the day a buyout is announced and then barely moves until the deal closes, and the rule would have bought some of those. The Skeptic added 15 made-up trades like that. The money hardly changed, but the share of random versions beaten fell from 73% to 65%.
+- **I can't say how much that matters.** A stock often jumps on the day a buyout is announced and then barely moves until the deal closes, and the rule would have bought some of those. The Skeptic added 15 made-up trades like that. The money hardly changed, but the share of random versions beaten fell from 73% to 65%.
 
 **What the Skeptic found**
 
-It wrote its own version first, without seeing our code or results, and picked the same 351 trades. Then it attacked ours. **[Read its report](skeptic/step7/report.md).**
+It wrote its own version first, without seeing Claude's code or results, and picked the same 351 trades. Then it attacked Claude's version. **[Read its report](skeptic/step7/report.md).**
 
 - **Losing to SPY is solid, and cash is the reason.** The same amounts put into SPY on the same days would also have made $225. The stocks weren't bad, there just weren't enough of them. Keeping the spare cash in SPY would have made $807, which still loses.
-- **Smaller jumps looked much better.** A 6-point jump held 42 days beat 99.7% of random versions and made $649. That is a hint and not a pass: it was one of 42 settings tried, and we only know it did well because we looked. Testing it properly needs its own line in RULES.md and prices we haven't seen.
+- **Smaller jumps looked much better.** A 6-point jump held 42 days beat 99.7% of random versions and made $649. That is a hint and not a pass: it was one of 42 settings tried, and I only know it did well because the Skeptic looked. Testing it properly needs its own line in RULES.md and prices nobody has tested it on.
 
 **Fixed since the report:** it lists 15 ways to break the test that `check_jump.py` missed. The checks now catch all 15, and the saved `attack_results.txt` is from a rerun after that fix. The report also calls three sentences on this page shaky, and those are now reworded.
 
@@ -392,8 +418,8 @@ It wrote its own version first, without seeing our code or results, and picked t
 
 - It is one list of companies over one stretch of history, and mostly a rising one.
 - Cash earns nothing here. The Skeptic found that a steady 3% a year on it would lift the rule to $312, still far behind.
-- We could not check Yahoo's prices against a second source. We fixed one mistake in them: Xerox's 2017 spin-off was counted twice.
+- I could not check Yahoo's prices against a second source. Claude fixed one mistake in them: Xerox's 2017 spin-off was counted twice.
 - Taxes are left out, and this rule would owe them every year.
-- This is the fourth rule we have tried. The more we try, the likelier one looks good by luck.
+- This is the fourth rule I have tried. The more I try, the likelier one looks good by luck.
 
-**A side note that does not count:** on our own seven stocks since 2016 the rule made $191, against $441 for SPY.
+**A side note that does not count:** on my own seven stocks from step 1 since 2016 the rule made $191, against $441 for SPY.
