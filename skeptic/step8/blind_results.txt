@@ -1,0 +1,41 @@
+TESTS ON SMALL EXAMPLES
+  hand example: expected 80 100 90 72, worst drop -28%; got 80 100 90 72 worst drop -28%
+  hand calendar: one decision on 2002-01-31, trade 2002-02-01, picks 2nd and 3rd fund: correct
+  scrambling all prices after a cut date (3 cuts) moved no decision made before it
+  rule recomputed a second way (plain loop): $478.04, matches
+
+THE TEST
+  first decision 1997-03-31, first purchase 1997-04-01 open, last decision 2026-11-30, traded 2026-12-01, last day 2026-12-23
+  years 29.728   decisions 357   swaps after the first purchase 300 (months with 0/1/2/3 swaps, first purchase not counted: 105/206/41/4)
+  owned after first decision: EWD, EWP, EWU
+  owned after last decision : EWO, EWP, EWJ
+  ties for third place: 0; months where third beat fourth by under 0.1 point: 11
+
+RESULTS          $100 became   yearly growth   worst drop   (high -> low)
+  with 0.1% cost
+    Rule             478.04         5.40%       -63.68%   2007-10-31 -> 2009-03-09
+    All 17           744.27         6.99%       -62.40%   2007-10-31 -> 2009-03-09
+    SPY            1,620.90         9.82%       -55.19%   2007-10-09 -> 2009-03-09
+  no costs
+    Rule             586.72         6.13%       -63.36%   2007-10-31 -> 2009-03-09
+    All 17           751.87         7.02%       -62.37%   2007-10-31 -> 2009-03-09
+    SPY            1,622.52         9.83%       -55.19%   2007-10-09 -> 2009-03-09
+
+SIDE LINE: unrepaired Yahoo prices, 0.1% cost
+    Rule             478.62         5.41%       -63.68%
+    All 17           774.60         7.13%       -62.40%
+    months where the unrepaired prices pick a different trio: 6
+
+RANDOM VERSIONS (10,000 each, 0.1% cost, same trading days)
+  (3) all three fresh every month
+     rule beats 70.93%   middle $387.38   5th to 95th percentile $209.41 to $724.07
+     worst drop as small as the rule's or smaller: 47.64%   middle worst drop -63.89%
+  (4) same number of swaps as rule
+     rule beats 33.05%   middle $567.11   5th to 95th percentile $301.01 to $1,068.12
+     worst drop as small as the rule's or smaller: 55.60%   middle worst drop -63.18%
+  (3) all three fresh every month  [repeat, other seed]
+     rule beats 70.68%   middle $386.14   5th to 95th percentile $206.88 to $715.32
+     worst drop as small as the rule's or smaller: 46.81%   middle worst drop -63.95%
+  (4) same number of swaps as rule  [repeat, other seed]
+     rule beats 32.48%   middle $567.56   5th to 95th percentile $303.15 to $1,075.13
+     worst drop as small as the rule's or smaller: 55.69%   middle worst drop -63.17%

@@ -65,6 +65,30 @@ JUMP = 0.08                           # buy after beating SPY by this much in on
 JUMP_HOLD_DAYS = 42                   # sell this many trading days after buying
 PLACES = 10                           # own at most this many at once, each a tenth of the account
 
+# Step 8: ride the strongest countries. The full rule is written out in RULES.md. It uses TOP,
+# LOOKBACK_MONTHS and COST from above, because only the funds are different.
+COUNTRIES = {
+    "EWA": "Australia",
+    "EWO": "Austria",
+    "EWK": "Belgium",
+    "EWC": "Canada",
+    "EWQ": "France",
+    "EWG": "Germany",
+    "EWH": "Hong Kong",
+    "EWI": "Italy",
+    "EWJ": "Japan",
+    "EWM": "Malaysia",
+    "EWW": "Mexico",
+    "EWN": "Netherlands",
+    "EWS": "Singapore",
+    "EWP": "Spain",
+    "EWD": "Sweden",
+    "EWL": "Switzerland",
+    "EWU": "United Kingdom",
+}
+COUNTRY_START = "1996-03-18"         # the first day the 17 funds traded
+COUNTRY_DATA = DATA / "countries"    # a separate folder, because these go back further
+
 # Step 5: paper trading, which is practice money only.
 SPARE_CASH = 0.01         # keep 1% back, because the opening price is not known in advance
 BIGGEST_BUY = 0.40        # refuse to buy more than this share of the account in one order
