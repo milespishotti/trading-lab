@@ -6,6 +6,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+import chart_countries
 import countries
 from countries import count_swaps, load, random_versions, run
 from download_countries import COUNTED_TWICE
@@ -13,12 +14,25 @@ from sectors import decide, simulate
 from settings import (BENCHMARK, COST, COUNTRIES, COUNTRY_DATA, COUNTRY_START, LOOKBACK_MONTHS, RANDOM_TRIES,
                       TOP)
 
-FUNDS = "EWA EWO EWK EWC EWQ EWG EWH EWI EWJ EWM EWW EWN EWS EWP EWD EWL EWU".split()
+NAMES = {"EWA": "Australia", "EWO": "Austria", "EWK": "Belgium", "EWC": "Canada", "EWQ": "France",
+         "EWG": "Germany", "EWH": "Hong Kong", "EWI": "Italy", "EWJ": "Japan", "EWM": "Malaysia",
+         "EWW": "Mexico", "EWN": "Netherlands", "EWS": "Singapore", "EWP": "Spain", "EWD": "Sweden",
+         "EWL": "Switzerland", "EWU": "United Kingdom"}
+FUNDS = list(NAMES)
+
+# The 24 extra dividends named in RULES.md, typed in again so a slip in one list shows up.
+EXTRA = {("1998-12-22", t) for t in "EWO EWK EWL".split()}
+EXTRA |= {("2000-12-20", t) for t in "EWO EWQ EWI EWJ EWN EWP EWL EWD".split()}
+EXTRA |= {("2003-12-16", t) for t in "EWA EWK EWC EWQ EWH EWI EWM EWW EWN EWS EWD EWL EWU".split()}
 
 # What iShares itself reported for the five years to February 28, 2005, at market prices. From
 # https://www.sec.gov/Archives/edgar/data/930667/000119312505101030/dncsrs.htm
 OFFICIAL = {"EWO": 2.3419, "EWK": 0.7472, "EWQ": -0.0432, "EWG": -0.2191, "EWI": 0.1660, "EWN": -0.1018,
             "EWP": 0.3698, "EWD": -0.2286, "EWL": 0.2601, "EWU": 0.1337}
+
+# How the plain prices of the other seven moved over the same five years, noted when this check was
+# written. It can't show that those prices are right, only that no two files have been mixed up.
+NOTED = {"EWA": 0.7202, "EWC": 0.0129, "EWH": -0.1054, "EWJ": -0.2882, "EWM": -0.0195, "EWW": 0.5132, "EWS": 0.0198}
 
 problems = 0
 
@@ -60,7 +74,7 @@ def raw_prices(column="adj_close"):
 
 
 def right_data(files, opens, closes):
-    report(list(COUNTRIES) == FUNDS and (TOP, LOOKBACK_MONTHS, COST, RANDOM_TRIES, countries.BAR)
+    report(COUNTRIES == NAMES and list(COUNTRIES) == FUNDS and (TOP, LOOKBACK_MONTHS, COST, RANDOM_TRIES, countries.BAR)
            == (3, 12, 0.001, 10_000, 0.99), "settings match the rule in RULES.md, with the same 17 funds")
     for column in ("adj_close", "yahoo_adj_close"):
         used, raw = load(column), raw_prices(column)[1:]
@@ -68,6 +82,19 @@ def right_data(files, opens, closes):
                f"prices match the downloaded files ({column})")
     report(opens.notna().all().all() and closes.notna().all().all() and (opens > 0).all().all()
            and closes.index[0] == pd.Timestamp(COUNTRY_START), "every fund has a price on every day SPY traded")
+    report(closes.index[-1] >= pd.Timestamp("2026-12-23"), "the prices run to December 23, 2026 or later")
+    report(all((f["open"] <= f["high"] * 1.0001).all() and (f["open"] >= f["low"] * 0.9999).all() for f in files.values()),
+           "every opening price sits between that day's low and high")
+    jump = closes.pct_change().abs().max().max()
+    report(jump < 0.25, f"no fund moves more than 25% in a day (the biggest move is {jump:.0%})")
+    # A dividend shows up as a day when adj_close moves differently from close.
+    paid = pd.DataFrame({t: (files[t]["adj_close"] / files[t]["close"]).pct_change().abs() > 2e-5 for t in FUNDS})
+    empty = paid.groupby(paid.index.year).any().loc[1997:2026].apply(lambda years: years.index[~years].tolist())
+    report({t: years for t, years in empty.items() if years} == {"EWO": [2006], "EWJ": [2001, 2002]},
+           "every fund paid a dividend every year, apart from Austria in 2006 and Japan in 2001 and 2002")
+    plain = pd.DataFrame({t: file["close"] for t, file in files.items()})
+    moved = plain.loc["2005-02-28"] / plain.loc["2000-02-29"] - 1
+    report(all(abs(moved[t] - noted) < 0.001 for t, noted in NOTED.items()), "the other seven funds' files are not mixed up")
 
     # The repair may change the growth on the days in the list, and on no other day.
     changed = set()
@@ -75,7 +102,7 @@ def right_data(files, opens, closes):
         ratio = (file["adj_close"] / file["yahoo_adj_close"]).pct_change().abs()
         changed |= {(f"{day:%Y-%m-%d}", ticker) for day in ratio.index[ratio > 1e-6]}
     listed = {(day, ticker) for day, tickers in COUNTED_TWICE.items() for ticker in tickers}
-    report(len(listed) == 24 and changed == listed, "only the 24 extra dividends in the list were removed")
+    report(len(EXTRA) == 24 and changed == listed == EXTRA, "only the 24 extra dividends in the list were removed")
     ends = closes.loc["2005-02-28"] / closes.loc["2000-02-29"]
     before = raw_prices("yahoo_adj_close")[2]
     before = before.loc["2005-02-28"] / before.loc["2000-02-29"]
@@ -202,6 +229,7 @@ def real_prices():
     ways["Rule"] = second_way(yahoo_closes)
     yahoo = {name: account(way, yahoo_opens, yahoo_closes, COST) for name, way in ways.items()}
     printed_page(again, free, luck, yahoo, decisions, swaps)
+    drawn_chart(again, luck["As many swaps as the rule"][0])
 
 
 def printed_page(values, free, luck, yahoo, decisions, swaps):
@@ -213,7 +241,10 @@ def printed_page(values, free, luck, yahoo, decisions, swaps):
     rule, equal, spy = values.values()
     days = rule.index
 
+    known = set()
+
     def printed(expected, message):
+        known.update(expected)
         missing = [line for line in expected if line not in lines]
         report(not missing, message + (f". Not found: {missing[:3]}" if missing else ""))
 
@@ -228,6 +259,15 @@ def printed_page(values, free, luck, yahoo, decisions, swaps):
     printed(expected, "the printed shares of random versions beaten are right")
 
     split = days[days >= "2007-06-01"][0]
+    printed(["Each month, own the 3 of 17 country funds that rose most over 12 months.",
+             f"{days[0]:%Y-%m-%d} to {days[-1]:%Y-%m-%d}. Each buy or sell costs 0.1%.",
+             "$100 became per year worst drop before costs",
+             "10,000 random versions of each kind, after costs. The bar set in advance was 99%.",
+             "middle 9 in 10 ended between rule beat as small a worst drop",
+             f"Growth before and after {split:%Y-%m-%d}, when the sector test in step 4 began", "before after",
+             "SPY falls of 20% or more, and what each did between the same two days",
+             "high low Rule All 17 SPY", "Year by year", "Rule All 17 SPY", "How often each fund was owned:"],
+            "the printed headings and dates are right")
     middle = {n: v[v.index < split].iloc[-1] for n, v in values.items()}
     printed([f"{n} {middle[n] / 100 - 1:.0%} {v.iloc[-1] / middle[n] - 1:.0%}" for n, v in values.items()]
             + [f"The rule was ahead of all 17 on {np.mean(rule > equal):.0%} of days, and ahead of SPY on "
@@ -244,8 +284,6 @@ def printed_page(values, free, luck, yahoo, decisions, swaps):
                 falls.append([high, day])
     printed([f"{a:%Y-%m-%d} {b:%Y-%m-%d} " + " ".join(f"{v[b] / v[a] - 1:.0%}" for v in values.values())
              for a, b in falls], f"the printed falls in all {len(falls)} crashes are right")
-    report(sum(line[:4].isdigit() and line[4:5] == "-" and line.count("%") == 3 for line in lines) == len(falls),
-           "no crash is left out or added")
 
     yearly, before = {}, dict.fromkeys(values, 100.0)
     for year in sorted(set(days.year)):
@@ -263,6 +301,27 @@ def printed_page(values, free, luck, yahoo, decisions, swaps):
                "With Yahoo's extra dividends left in: "
                + ", ".join(f"{n} ${v.iloc[-1]:,.0f}" for n, v in yahoo.items())],
             "the printed swaps, funds owned and unrepaired result are right")
+    extra = [line for line in lines if line and line not in known]
+    report(not extra and sum(map(bool, lines)) == len(known), "nothing else is printed" + (f". Found: {extra[:3]}" if extra else ""))
+
+
+def drawn_chart(values, luck):
+    """Draw the chart without saving it, and compare what it shows."""
+    drawn = []
+    chart_countries.save = lambda fig, name: drawn.append(fig)
+    chart_countries.main()
+    money, drop, bars = drawn[0].axes
+    rule, equal, spy = values.values()
+    lines = [np.asarray(line.get_ydata(), dtype=float) for line in (*money.lines, *drop.lines)]
+    expected = [spy, equal, rule, equal / equal.cummax() - 1, rule / rule.cummax() - 1]
+    words = " ".join(text.get_text() for text in (*drawn[0].legends[0].get_texts(), *bars.texts)).replace("\\", "")
+    wanted = [f"The rule (strongest 3): ${rule.iloc[-1]:,.0f}", f"All 17 funds equally: ${equal.iloc[-1]:,.0f}",
+              f"SPY, buy and hold: ${spy.iloc[-1]:,.0f}", f"The rule (blue line): ${rule.iloc[-1]:,.0f}",
+              f"beat {np.mean(luck < rule.iloc[-1]):.0%} of them.", "The bar was 99%."]
+    heights = [bar.get_height() for bar in bars.patches]
+    report(len(lines) == 5 and all(np.allclose(a, b) for a, b in zip(lines, expected))
+           and np.array_equal(heights, np.histogram(np.minimum(luck, 1499), range(0, 1501, 50))[0])
+           and all(text in words for text in wanted), "the chart shows these same lines and numbers")
 
 
 if __name__ == "__main__":

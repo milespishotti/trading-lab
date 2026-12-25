@@ -5,8 +5,8 @@ from download import fetch, to_table
 from download_jump import fix_double_count
 from settings import BENCHMARK, COUNTRIES, COUNTRY_DATA, COUNTRY_START
 
-# Yahoo lists these dividends a second time, months after they were really paid, which makes the
-# funds look better than they were. RULES.md says how we know. This takes the extra ones back out.
+# Yahoo lists these dividends, but they were not really paid on these days. Most are copies of ones paid
+# months earlier. They make the funds look better than they were, so this takes them back out. RULES.md says how we know.
 COUNTED_TWICE = {
     "1998-12-22": ["EWO", "EWK", "EWL"],
     "2000-12-20": ["EWO", "EWQ", "EWI", "EWJ", "EWN", "EWP", "EWL", "EWD"],

@@ -1,0 +1,414 @@
+Attack test, step 8. Money figures are what $100 became. Prices to 2026-12-23.
+'Beaten' is the share of random versions that ended with less money than the rule.
+
+==============================================================================
+0. IS MY OWN CODE RIGHT?
+==============================================================================
+  hand example: expected $243.00, got $243.00
+  my fast engine $478.01, project $478.01, blind script $478.04 (saved)
+  all 357 decisions the same as the project's: True. Swaps 300.
+
+==============================================================================
+1. EVERY NUMBER IN STEP 8 OF THE README
+==============================================================================
+  matches   | **The rule** | **$478** | $587 | 5.4% | **-64%** |
+  matches   | All 17 funds equally | **$744** | $752 | 7.0% | -62% |
+  matches   | SPY, buy and hold | **$1,621** | $1,623 | 9.8% | -55% |
+  matches   from April 1, 1997 to December 23, 2026
+  matches   beat 71% of versions that picked three new countries
+  matches   it beat only 33%
+  matches   gained 271% against 214% for all 17
+  matches   gained 29% against 137%
+  matches   the rule makes $479 and all 17 make $775
+  matches   For Italy the difference was 14% over five years
+  NOT FOUND Yahoo lists 24 dividends
+  10 of 11 found in the README word for word
+Sentences
+  swaps per year: 10.1 (300 in 29.73 years). One swap sells one fund and buys another.
+  months with at least one swap: 8.4 a year. Average time a fund is held: 3.5 months
+  share of the account sold each year: rule 343%, all 17 with its monthly reset 15%
+  2008 crash, Oct 31 2007 to Mar 9 2009: 16 of 17 funds fell over 50%, the mildest was EWM with -45%
+  'the US did unusually well': SPY beat 17 of the 17 funds held alone. Best were EWC $1146, EWW $1078, EWP $934
+  the break the README suggests, shift(-21): $65,577
+  funds with no official return in check_countries.py: 7
+  RULES.md row for rule 5 still says 'Not tested yet': False
+
+==============================================================================
+2. 'IT WORKED FOR TEN YEARS AND THEN STOPPED'
+==============================================================================
+  Against 10,000 random versions with as many swaps, split at June 2007:
+    first part: rule $374, all 17 $315, random middle $286, 99% line $589. Rule beat 81.1%
+    second part, starting again at $100: rule $128, all 17 $236, random middle $198. Rule beat 3.5%
+    against three new funds a month: first part 92.4%, second part 20.9%
+  Other split dates (yearly growth ahead of all 17, in points; and share of random versions beaten)
+    before / after January 2000:  +5.4 /  -2.2 points; beaten  78% /  11%
+    before / after January 2002:  -1.1 /  -1.6 points; beaten  51% /  26%
+    before / after January 2004:  +1.1 /  -2.2 points; beaten  69% /  11%
+    before / after January 2006:  +1.8 /  -2.9 points; beaten  79% /   5%
+    before / after January 2008:  +1.6 /  -3.2 points; beaten  81% /   3%
+    before / after January 2010:  -0.1 /  -2.5 points; beaten  62% /  10%
+    before / after January 2012:  -1.2 /  -1.8 points; beaten  45% /  25%
+    before / after January 2014:  -1.4 /  -1.7 points; beaten  43% /  27%
+    before / after January 2016:  -1.4 /  -1.7 points; beaten  42% /  27%
+    before / after January 2018:  -1.8 /  -0.8 points; beaten  31% /  50%
+    before / after January 2020:  -2.1 /  +0.4 points; beaten  24% /  72%
+    before / after January 2022:  -1.5 /  -1.7 points; beaten  36% /  36%
+    before / after January 2024:  -1.3 /  -3.4 points; beaten  40% /  20%
+  Gap between the yearly lead before and after June 2007: 4.8 points. Random versions with a gap that big: 6.8%
+  Biggest gap at any split date: 7.7 points at 2000-06-01. Random versions that reach that at some date: 21.1%
+  Lead over all 17 was biggest on 1998-08-17 (+52%). Last day ahead: 2011-01-11
+  Lead on some days: 1999-01-04 +46%, 2001-04-02 +1%, 2003-04-01 +12%, 2005-01-03 +10%, 2007-06-01 +19%, 2009-03-09 +14%
+  Five-year blocks: rule and all 17, and share of random versions beaten in that block
+    April 1997 to April 2002:  +20% against  +17%, beaten  61%
+    April 2002 to April 2007: +177% against +148%, beaten  89%
+    April 2007 to April 2012:  -36% against   -8%, beaten   2%
+    April 2012 to April 2017:  +10% against  +28%, beaten  17%
+    April 2017 to April 2022:  +40% against  +35%, beaten  75%
+    April 2022 to the end:  +44% against  +60%, beaten  26%
+
+==============================================================================
+3. ARE THE RANDOM VERSIONS A FAIR OPPONENT?
+==============================================================================
+  opponent                                                    middle  beaten
+  three new funds a month (my dice, seed 1)                      383   72.0%
+  as many swaps as the rule (my dice, seed 1)                    567   33.0%
+  three new funds a month (my dice, seed 2)                      388   71.0%
+  as many swaps as the rule (my dice, seed 2)                    567   31.9%
+  three new funds a month (my dice, seed 3)                      387   70.9%
+  as many swaps as the rule (my dice, seed 3)                    570   32.7%
+  three new funds, NO COSTS for anyone (rule $587)               703   31.7%
+  as many swaps, NO COSTS for anyone (rule $587)                 703   32.1%
+  the rule's own list of picks, country names shuffled           571   33.0%
+  the rule's own list, slid to other dates (all 334)             529   41.0%
+  every fixed trio of funds, reset monthly (all 680)             700    6.5%
+  OPPOSITE rule, own the three WEAKEST: $575
+  how often my random versions own each fund: 17.2% to 17.9% of the time (fair is 17.6%)
+  daily swings: rule 1.35%, all 17 1.29%, SPY 1.22%
+  To clear 99% the rule needed $1366, which is 3.0 points a year more than the middle random version
+
+==============================================================================
+4. IS IT 'EVIDENCE AGAINST THE SECTOR RULE'?
+==============================================================================
+  whole test        picks minus average fund, before costs: -0.7 points a year (likely range -3.9 to +2.5)
+  before June 2007  picks minus average fund, before costs: +2.8 points a year (likely range -5.1 to +10.5)
+  from June 2007    picks minus average fund, before costs: -2.5 points a year (likely range -5.4 to +0.2)
+  yearly gap behind all 17: 1.5 points. Costs explain 0.7 of it.
+  The middle random version, with no skill, made $567. That is also behind all 17's $744, by 0.9 points a year.
+  With no costs it is $703 against $752, 0.2 points a year behind. So its lag is mostly trading costs.
+  If the idea truly worked by this much a year, how often would this test pass its 99% bar?
+    0.4 points:   2%
+    1.0 points:   6%
+    2.0 points:  23%
+    3.0 points:  51%
+    4.0 points:  79%
+    5.0 points:  94%
+  And how often would a rule with that real edge do as badly as $478 or worse?
+    0.4 points: 22.7%
+    1.0 points: 11.5%
+    2.0 points:  2.5%
+    3.0 points:  0.4%
+    4.0 points:  0.1%
+    5.0 points:  0.0%
+  The sector rule's lead over all ten funds in step 4 was 10.4% - 10.0% = 0.4 points a year (README).
+
+==============================================================================
+5. OTHER SETTINGS (0.1% cost, 10,000 random versions each, as many swaps as that setting)
+==============================================================================
+  All start April 1997 except the 18-month ones (October 1997). Each is compared over its own dates.
+                                       rule     all     SPY beat all? beat SPY? middle   beaten
+  own 1, look back  3                   252     744    1621        no       no    364    30.4%
+  own 1, look back  6                   561     744    1621        no       no    419    66.2%
+  own 1, look back  9                   432     744    1621        no       no    432    49.9%
+  own 1, look back 12                   467     744    1621        no       no    457    51.5%
+  own 1, look back 18                   582     661    1271        no       no    423    66.7%
+  own 2, look back  3                   825     744    1621       yes       no    451    89.0%
+  own 2, look back  6                   532     744    1621        no       no    493    56.3%
+  own 2, look back  9                   399     744    1621        no       no    518    29.4%
+  own 2, look back 12                   441     744    1621        no       no    536    34.7%
+  own 2, look back 18                   601     661    1271        no       no    485    69.4%
+  own 3, look back  3                   787     744    1621       yes       no    491    89.2%
+  own 3, look back  6                   558     744    1621        no       no    532    54.4%
+  own 3, look back  9                   720     744    1621        no       no    565    73.8%
+  own 3, look back 12 <- RULE           478     744    1621        no       no    569    33.0%
+  own 3, look back 18                   414     661    1271        no       no    527    25.9%
+  own 4, look back  3                   729     744    1621        no       no    519    85.8%
+  own 4, look back  6                   527     744    1621        no       no    562    41.5%
+  own 4, look back  9                   866     744    1621       yes       no    592    88.7%
+  own 4, look back 12                   589     744    1621        no       no    605    46.7%
+  own 4, look back 18                   405     661    1271        no       no    543    17.5%
+  own 5, look back  3                   637     744    1621        no       no    540    72.1%
+  own 5, look back  6                   685     744    1621        no       no    585    72.1%
+  own 5, look back  9                   867     744    1621       yes       no    608    91.4%
+  own 5, look back 12                   650     744    1621        no       no    624    55.7%
+  own 5, look back 18                   468     661    1271        no       no    562    24.1%
+  own 1, look back  3, skip last month    199     744    1621        no       no    350    20.4%
+  own 1, look back  6, skip last month    764     744    1621       yes       no    408    80.8%
+  own 1, look back  9, skip last month    386     744    1621        no       no    415    45.8%
+  own 1, look back 12, skip last month    453     744    1621        no       no    452    50.1%
+  own 1, look back 18, skip last month    760     661    1271       yes       no    423    79.6%
+  own 2, look back  3, skip last month    763     744    1621       yes       no    416    89.6%
+  own 2, look back  6, skip last month    813     744    1621       yes       no    493    84.3%
+  own 2, look back  9, skip last month    626     744    1621        no       no    510    65.4%
+  own 2, look back 12, skip last month    442     744    1621        no       no    543    33.4%
+  own 2, look back 18, skip last month    648     661    1271        no       no    491    70.9%
+  own 3, look back  3, skip last month    603     744    1621        no       no    457    77.5%
+  own 3, look back  6, skip last month    628     744    1621        no       no    531    66.6%
+  own 3, look back  9, skip last month   1081     744    1621       yes       no    557    95.9%
+  own 3, look back 12, skip last month    651     744    1621        no       no    572    63.5%
+  own 3, look back 18, skip last month    497     661    1271        no       no    532    42.7%
+  own 4, look back  3, skip last month    611     744    1621        no       no    489    76.3%
+  own 4, look back  6, skip last month    663     744    1621        no       no    559    70.8%
+  own 4, look back  9, skip last month   1137     744    1621       yes       no    584    98.2%
+  own 4, look back 12, skip last month    612     744    1621        no       no    603    51.8%
+  own 4, look back 18, skip last month    441     661    1271        no       no    545    24.6%
+  own 5, look back  3, skip last month    523     744    1621        no       no    510    53.4%
+  own 5, look back  6, skip last month    666     744    1621        no       no    578    69.7%
+  own 5, look back  9, skip last month   1233     744    1621       yes       no    601    99.7%
+  own 5, look back 12, skip last month    581     744    1621        no       no    622    39.8%
+  own 5, look back 18, skip last month    503     661    1271        no       no    562    34.3%
+  -> last month counted: 25 tried, 4 beat all funds, 0 beat SPY, 15 beat the middle random version, 0 clear 99%. Beaten: 17% to 91%
+  -> last month skipped: 25 tried, 7 beat all funds, 0 beat SPY, 18 beat the middle random version, 1 clear 99%. Beaten: 20% to 100%
+  -> all 50: 50 tried, 11 beat all funds, 0 beat SPY, 33 beat the middle random version, 1 clear 99%. Beaten: 17% to 100%
+  With no skill at all (2,000 shuffled worlds): some setting of the 50 clears 99% in 19% of them, and the best
+  one scores 99.69% or more, as 'own 5, look back  9, skip last month' did, in 9% of them.
+  Luck alone puts 25 of 50 above the middle in a typical world. Here it was 33; 33% of worlds have that many.
+  The best one closer up (own 5, look back 9, skip last month)
+    to May 2007                         596     314     236       yes      yes    290   100.0%
+    from June 2007                      205     236     683        no       no    207    47.9%
+    one day later                      1321     752    1613       yes       no    605    99.8%
+    look back 8 instead                 809     744    1621       yes       no    595    87.2%
+    look back 10 instead               1006     744    1621       yes       no    612    96.6%
+  Set to own 3 of 17, the closest to the sector rule's 3 of 10 (30%) is owning 5 (29%).
+
+==============================================================================
+6. COSTS, TIMING AND STALE OPENING PRICES
+==============================================================================
+                                       rule     all     SPY beat all? beat SPY? middle   beaten
+  cost 0.00%                            587     752    1623        no       no    699    32.9%
+  cost 0.05%                            530     748    1622        no       no    630    33.0%
+  cost 0.10%                            478     744    1621        no       no    569    33.0%
+  cost 0.20%                            389     737    1619        no       no    462    33.2%
+  cost 0.30%                            317     729    1618        no       no    376    33.3%
+  cost 0.50%                            210     715    1614        no       no    248    33.7%
+  -> costs: 6 tried, 0 beat all funds, 0 beat SPY, 0 beat the middle random version, 0 clear 99%. Beaten: 33% to 34%
+  one day later, at the open            440     752    1613        no       no    573    24.7%
+  two days later, at the open           434     771    1639        no       no    583    22.4%
+  five days later, at the open          542     775    1602        no       no    586    42.1%
+  same day's close (next close)         421     744    1608        no       no    568    21.9%
+  the deciding close itself (a peek)    461     737    1618        no       no    563    30.8%
+  -> timing: 5 tried, 0 beat all funds, 0 beat SPY, 0 beat the middle random version, 0 clear 99%. Beaten: 22% to 42%
+  days with no trades at all, over all 17 funds: 1996: 560, 1997: 250, 1998: 49, 1999: 35, 2000: 21, 2001: 130, 2002: 96, 2003: 48, 2004: 3, 2005: 0
+  the rule's 1071 fund-months: 6 were traded on a day with no volume, the last on 2001-08-01
+  month-end decisions where some fund had no trades that day: 23, last 2003-11-28
+  from February 2004, after which almost every fund traded every day: rule $308, all 17 $505, beaten 12%
+
+==============================================================================
+7. OTHER START AND END DATES
+==============================================================================
+                                       rule     all     SPY beat all? beat SPY? middle   beaten
+  start Apr 1997, end 2026              478     744    1621        no       no    569    33.0%
+  start Jan 1998, end 2026              389     725    1239        no       no    557    16.0%
+  start Jan 1999, end 2026              278     627     965        no       no    492     3.5%
+  start Jan 2000, end 2026              267     482     794        no       no    384    11.3%
+  start Jan 2001, end 2026              339     566     883        no       no    453    16.3%
+  start Jan 2002, end 2026              448     662    1000        no       no    536    25.6%
+  start Jan 2003, end 2026              460     749    1275        no       no    611    14.2%
+  start Jan 2004, end 2026              312     521     997        no       no    431    10.7%
+  start Jan 2005, end 2026              240     410     900        no       no    340     8.3%
+  start Jan 2006, end 2026              196     357     858        no       no    299     4.5%
+  start Jan 2007, end 2026              154     267     742        no       no    225     6.2%
+  start Jan 2008, end 2026              126     232     707        no       no    197     3.0%
+  start Jan 2009, end 2026              231     423    1119        no       no    363     2.3%
+  start Jan 2010, end 2026              191     292     880        no       no    252     9.3%
+  start Jan 2011, end 2026              171     263     765        no       no    229     6.9%
+  start Jan 2012, end 2026              233     303     743        no       no    267    24.0%
+  start Jan 2013, end 2026              203     249     640        no       no    224    30.5%
+  start Jan 2014, end 2026              176     218     495        no       no    198    26.0%
+  start Jan 2015, end 2026              194     230     433        no       no    210    33.0%
+  start Jan 2016, end 2026              205     247     437        no       no    227    26.4%
+  start Jan 2017, end 2026              216     236     381        no       no    219    46.8%
+  start Jan 2018, end 2026              173     186     314        no       no    173    50.5%
+  start Jan 2019, end 2026              219     221     335        no       no    208    63.2%
+  start Jan 2020, end 2026              186     180     250       yes       no    172    70.6%
+  start Jan 2021, end 2026              167     170     212        no       no    163    58.1%
+  start Jan 2022, end 2026              141     153     165        no       no    147    35.6%
+  start Jan 2023, end 2026              166     174     201        no       no    168    44.7%
+  start Jan 2024, end 2026              138     152     161        no       no    148    18.8%
+  start Jan 2025, end 2026              149     146     127       yes      yes    144    69.8%
+  -> start years: 29 tried, 2 beat all funds, 1 beat SPY, 5 beat the middle random version, 0 clear 99%. Beaten: 2% to 71%
+  start Apr 1997, end 1999              176     151     202       yes       no    146    78.2%
+  start Apr 1997, end 2000              141     131     182       yes       no    125    67.8%
+  start Apr 1997, end 2001              106     112     161        no       no    106    50.5%
+  start Apr 1997, end 2002              103      98     126       yes       no     92    66.1%
+  start Apr 1997, end 2003              152     142     162       yes       no    132    68.8%
+  start Apr 1997, end 2004              199     181     179       yes      yes    168    72.2%
+  start Apr 1997, end 2005              240     206     188       yes      yes    189    78.9%
+  start Apr 1997, end 2006              305     274     217       yes      yes    249    74.9%
+  start Apr 1997, end 2007              377     318     229       yes      yes    287    81.3%
+  start Apr 1997, end 2008              206     175     144       yes      yes    157    80.6%
+  start Apr 1997, end 2009              244     249     183        no      yes    220    62.2%
+  start Apr 1997, end 2010              276     281     210        no      yes    246    63.4%
+  start Apr 1997, end 2011              202     240     214        no       no    208    46.4%
+  start Apr 1997, end 2012              233     294     248        no       no    252    40.8%
+  start Apr 1997, end 2013              276     345     328        no       no    291    43.9%
+  start Apr 1997, end 2014              244     323     373        no       no    270    38.2%
+  start Apr 1997, end 2015              237     306     377        no       no    254    41.9%
+  start Apr 1997, end 2016              218     313     422        no       no    257    31.7%
+  start Apr 1997, end 2017              274     397     514        no       no    325    31.6%
+  start Apr 1997, end 2018              221     341     491        no       no    276    26.8%
+  start Apr 1997, end 2019              256     409     644        no       no    329    23.9%
+  start Apr 1997, end 2020              279     429     762        no       no    342    28.9%
+  start Apr 1997, end 2021              338     484     981        no       no    384    36.6%
+  start Apr 1997, end 2022              286     422     802        no       no    333    34.1%
+  start Apr 1997, end 2023              349     493    1012        no       no    385    39.5%
+  start Apr 1997, end 2024              320     510    1264        no       no    395    29.1%
+  start Apr 1997, end 2025              484     704    1488        no       no    542    38.7%
+  start Apr 1997, end 2026              478     744    1621        no       no    569    33.0%
+  -> end years: 28 tried, 9 beat all funds, 7 beat SPY, 12 beat the middle random version, 0 clear 99%. Beaten: 24% to 81%
+  end years in which it was ahead of all 17: [1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008]
+
+==============================================================================
+8. LEAVING OUT ONE FUND AT A TIME
+==============================================================================
+                                       rule     all     SPY beat all? beat SPY? middle   beaten
+  without EWA (Australia)               626     731    1621        no       no    568    60.1%
+  without EWO (Austria)                 370     730    1621        no       no    561    13.5%
+  without EWK (Belgium)                 494     751    1621        no       no    581    33.8%
+  without EWC (Canada)                  444     716    1621        no       no    550    29.3%
+  without EWQ (France)                  474     748    1621        no       no    575    30.1%
+  without EWG (Germany)                 558     753    1621        no       no    582    45.8%
+  without EWH (Hong Kong)               544     757    1621        no       no    577    43.8%
+  without EWI (Italy)                   485     747    1621        no       no    576    32.4%
+  without EWJ (Japan)                   593     774    1621        no       no    596    49.4%
+  without EWM (Malaysia)                538     779    1621        no       no    600    37.8%
+  without EWW (Mexico)                  520     708    1621        no       no    553    43.8%
+  without EWN (Netherlands)             470     743    1621        no       no    575    31.1%
+  without EWS (Singapore)               512     764    1621        no       no    593    35.4%
+  without EWP (Spain)                   424     724    1621        no       no    560    22.7%
+  without EWD (Sweden)                  539     726    1621        no       no    566    45.1%
+  without EWL (Switzerland)             454     729    1621        no       no    563    29.4%
+  without EWU (United Kingdom)          513     763    1621        no       no    584    37.3%
+  -> one fund left out: 17 tried, 0 beat all funds, 0 beat SPY, 1 beat the middle random version, 0 clear 99%. Beaten: 14% to 60%
+
+==============================================================================
+9. THE 24 REMOVED DIVIDENDS
+==============================================================================
+  dividends found inside Yahoo's adjusted prices: 908. On the project's list: 24
+A. Is it a rounded copy? In the money of the day (before the 2016 share mergers), the amount has at most
+   two decimals and is within 1 cent of an earlier dividend, or of two added up, from the 17 months before.
+   EWK 1998-12-22  $0.730  copy of $0.726 (1997-08-25)
+   EWL 1998-12-22  $0.570  copy of $0.570 (1997-08-25)
+   EWO 1998-12-22  $0.660  copy of $0.664 (1998-08-25)
+   EWD 2000-12-20  $0.800  NO MATCH in the files
+   EWI 2000-12-20  $2.230  copy of $2.227 (2000-08-24)
+   EWJ 2000-12-20  $0.560  copy of $0.561 (1999-12-21 + 2000-08-24)
+   EWL 2000-12-20  $0.160  copy of $0.157 (2000-08-24)
+   EWN 2000-12-20  $0.230  copy of $0.226 (2000-08-24)
+   EWO 2000-12-20  $0.040  copy of $0.045 (2000-08-24)
+   EWP 2000-12-20  $0.950  copy of $0.949 (2000-08-24)
+   EWQ 2000-12-20  $1.800  copy of $1.799 (1999-12-21 + 2000-08-24)
+   EWA 2003-12-16  $0.270  copy of $0.265 (2002-12-23)
+   EWC 2003-12-16  $0.030  copy of $0.030 (2002-12-23)
+   EWD 2003-12-16  $0.120  copy of $0.122 (2002-12-23)
+   EWH 2003-12-16  $0.140  copy of $0.142 (2002-12-23)
+   EWI 2003-12-16  $0.370  copy of $0.376 (2002-12-23)
+   EWK 2003-12-16  $0.110  copy of $0.114 (2002-12-23)
+   EWL 2003-12-16  $0.030  copy of $0.029 (2002-12-23)
+   EWM 2003-12-16  $0.090  copy of $0.093 (2002-12-23)
+   EWN 2003-12-16  $0.250  copy of $0.247 (2002-12-23)
+   EWQ 2003-12-16  $0.180  copy of $0.177 (2002-12-23)
+   EWS 2003-12-16  $0.070  copy of $0.078 (2002-12-23)
+   EWU 2003-12-16  $0.280  copy of $0.283 (2002-12-23)
+   EWW 2003-12-16  $0.520  copy of $0.522 (2002-12-23)
+   23 of the 24 match. Not on the list but fit the same pattern:
+     EWC 1997-12-23  $0.070, near $0.064 (1996-08-26 + 1996-12-23), worth 0.53%
+     EWW 1997-12-23  $0.010, near $0.015 (1996-08-26), worth 0.07%
+     EWJ 1998-12-22  $0.010, near $0.011 (1998-08-25), worth 0.10%
+     EWD 1999-12-21  $1.010, near $1.007 (1998-08-25 + 1998-12-22), worth 3.49%
+     EWA 2001-12-24  $0.040, near $0.032 (2000-12-20), worth 0.43%
+     EWH 2001-12-24  $0.060, near $0.061 (2000-12-20), worth 0.66%
+     EWS 2001-12-24  $0.040, near $0.032 (2001-08-24), worth 0.81%
+     EWW 2001-12-24  $0.070, near $0.073 (2000-12-20), worth 0.46%
+B. Did the price drop? On the day a real dividend comes off, the price should fall by about its size.
+   Price change that day, compared with funds that paid nothing that day.
+   all other dividends, 1998 to 2005    price fell +0.94 of the dividend, give or take 0.08 (175 dividends)
+   the 24 removed                       price fell +0.10 of the dividend, give or take 0.30 (24 dividends)
+     of those, December 1998 (3)        price fell +0.03 of the dividend, give or take 0.61 (3 dividends)
+     of those, December 2000 (8)        price fell +0.09 of the dividend, give or take 0.54 (8 dividends)
+     of those, December 2003 (13)       price fell +0.18 of the dividend, give or take 0.54 (13 dividends)
+   suspects not on the list             price fell +1.25 of the dividend, give or take 0.87 (8 dividends)
+   1 means the price fell by the full dividend, as for a real one. 0 means nothing was paid that day.
+   biggest removed ones: EWI 2000 worth 10.4%, price +0.3%, SPY -2.9%, EWQ 2000 worth 7.6%, price -1.6%, SPY -2.9%, EWO 1998 worth 6.7%, price -0.6%, SPY +0.4%, EWJ 2000 worth 5.0%, price -3.3%, SPY -2.9%
+   Sweden, the unclear one: EWD 2000-12-20 worth 4.4%, price against non-payers -6.8%. Biggest suspect: EWD 1999-12-21 worth 3.5%, price against non-payers -5.5%
+   check_countries.py compares growth from February 2000 to February 2005, so it says nothing about the 3 from 1998.
+   Too high or low against the official returns typed into check_countries.py (I can't check those), before and after repair:
+     EWO -0.5% -1.0%, EWK +0.7% -0.2%, EWQ +8.9% -0.3%, EWG -0.1% -0.1%, EWI +13.8% +0.1%, EWN +2.4% -0.3%, EWP +4.2% -0.3%, EWD +5.2% -0.2%, EWL +0.8% -0.4%, EWU +1.7% -0.2%
+     Sweden with only its 2000 dividend left in would be +4.4%
+C. Gaps: more than 13 months between dividends, which may mean one is missing
+     EWO: nothing between 1996-08-26 and 1997-12-23
+     EWO: nothing between 2001-08-24 and 2002-12-23
+     EWO: nothing between 2005-12-23 and 2007-12-20
+     EWQ: nothing between 2001-08-24 and 2002-12-23
+     EWG: nothing between 2001-08-24 and 2002-12-23
+     EWI: nothing between 2001-08-24 and 2002-12-23
+     EWJ: nothing between 2000-12-20 and 2003-12-22
+     EWP: nothing between 2001-08-24 and 2002-12-23
+     EWD: nothing between 2001-08-24 and 2002-12-23
+D. Does it matter?
+                                       rule     all     SPY beat all? beat SPY? middle   beaten
+  the project's repair                  478     744    1621        no       no    569    33.0%
+  Yahoo as it is                        479     775    1621        no       no    591    29.4%
+  only the ones that match in A         478     746    1621        no       no    571    32.7%
+  all but Sweden 2000                   478     746    1621        no       no    571    32.7%
+  the 24 and my suspects                471     741    1621        no       no    567    31.3%
+  the 24, plus 2% for Austria 2006      478     745    1621        no       no    569    32.9%
+  only December 2003 removed            478     767    1621        no       no    590    30.4%
+  only 1998 and 2000 removed            478     752    1621        no       no    578    31.4%
+  no dividends for the funds at all     234     301    1621        no       no    233    50.3%
+  -> price versions: 9 tried, 0 beat all funds, 0 beat SPY, 1 beat the middle random version, 0 clear 99%. Beaten: 29% to 50%
+
+==============================================================================
+10. PEEKING
+==============================================================================
+  every price from a date onward replaced by nonsense, 154 dates: past decisions or values moved in 0
+  the same with the future deleted: the past differed in 0
+  random versions stopped early, with and without knowing later swap counts, 5 dates: differed in 0
+  (the number of swaps comes from the rule itself, so a random version never uses prices to choose)
+  what peeking  1 day(s) ahead would earn: $489
+  what peeking  5 day(s) ahead would earn: $1,694
+  what peeking 21 day(s) ahead would earn: $65,577
+
+==============================================================================
+11. BROKEN COPIES OF THE CODE OR PRICES, EACH RUN THROUGH A COPY OF check_countries.py
+==============================================================================
+  what was broken                                      check    rule all 17 beaten  first check that failed
+  no change (control)                                  PASS      478    744  32.9%  -
+  PEEK README's own: ranks 21 days ahead               FAIL   65,577    744 100.0%  all 356 decisions match a second way of working them out
+  PEEK sees one day ahead                              FAIL      489    744  34.1%  all 357 decisions match a second way of working them out
+  PEEK only inside main()                              FAIL      489    744  34.1%  the printed table is right. Not found: ['Rule 478 5.4% -63.7
+  COST the rule pays half                              FAIL      530    744  42.9%  every day's value matches a second way of adding it up
+  COST 'before costs' still has half the costs         FAIL      478    744  32.9%  the printed table is right. Not found: ['Rule 478 5.4% -63.7
+  LOOKBACK 11 months in countries.py                   FAIL      590    733  54.9%  all 358 decisions match a second way of working them out
+  FUNDS Germany quietly dropped                        FAIL      558    753  46.7%  settings match the rule in RULES.md, with the same 17 funds
+  FUNDS Mexico and Malaysia names swapped              FAIL      478    744  32.9%  settings match the rule in RULES.md, with the same 17 funds
+  RANDOM never picks Mexico                            FAIL      478    744  36.7%  three new funds a month: all 10,000 random versions match a 
+  RANDOM swap one fund fewer                           FAIL      478    744  13.4%  counts one swap
+  RANDOM pay double costs                              FAIL      478    744  53.8%  three new funds a month: all 10,000 random versions match a 
+  RANDOM best results thrown away                      FAIL      478    744  32.9%  three new funds a month: all 10,000 random versions match a 
+  DATA dividends after 2009 missing, all funds         FAIL      361    444  54.7%  no fund moves more than 25% in a day (the biggest move is 26
+  DATA one false price, Canada x3 on 2012-08-31        FAIL      473    744  32.4%  every opening price sits between that day's low and high
+  DATA Japan's 2016 share merger looks like a 300% gain FAIL      507    877  31.8%  no fund moves more than 25% in a day (the biggest move is 30
+  DATA opening price is really yesterday's close       FAIL      461    737  30.8%  every opening price sits between that day's low and high
+  DATA every file stops at the end of 2025             FAIL      484    704  38.7%  the prices run to December 23, 2026 or later
+  DATA October 2008 missing from every file            FAIL      466    746  30.8%  no fund moves more than 25% in a day (the biggest move is 35
+  DATA Australia's and Malaysia's files swapped        FAIL      478    744  32.8%  the other seven funds' files are not mixed up
+  REPAIR takes out only half of each extra dividend    FAIL      449    759  25.4%  five years of growth is within 6.7% of what iShares reported
+  REPAIR takes out a real Mexican dividend instead     FAIL      464    745  30.0%  only the 24 extra dividends in the list were removed
+  PRINT wrong dates in the heading                     FAIL      478    744  32.9%  the printed headings and dates are right. Not found: ['1997-
+  PRINT table headings in the wrong order              FAIL      478    744  32.9%  the printed headings and dates are right. Not found: ['$100 
+  PRINT a false extra row, 'Rule since 2009'           FAIL      478    744  32.9%  nothing else is printed. Found: ['Rule 999 8.1% -30.1% 1,100
+  PRINT the bar shown is 30%                           FAIL      478    744  32.9%  the printed headings and dates are right. Not found: ['10,00
+  PRINT wrong date for the split                       FAIL      478    744  32.9%  the printed headings and dates are right. Not found: ['Growt
+  PRINT worst drop is an average drop                  FAIL      478    744  32.9%  the printed table is right. Not found: ['Rule 478 5.4% -63.7
+  CHART says the rule beat 99% of random versions      FAIL      478    744  32.9%  the chart shows these same lines and numbers
+  Missed 0 of 28 breaks:

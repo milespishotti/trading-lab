@@ -14,15 +14,15 @@ I used Claude Code to build and test trading rules on real stock prices, with no
 
 - **I asked for the plan first.** Before the bigger pieces, I had Claude explain what it would build and why, and I only said go once it made sense.
 - **I guessed before I saw results.** From the second rule on, the exact rule and my guess were also saved in [RULES.md](RULES.md) before the test, so neither could be adjusted afterwards.
-- **I had one agent check another.** The Skeptic had no stake in the first answer being right. It found 37 ways to break the code that Claude's own checks missed. The checks now catch all 37.
+- **I had one agent check another.** The Skeptic had no stake in the first answer being right. It found 51 ways to break the code that Claude's own checks missed. The checks now catch all 51.
 - **I made testing come before merging.** Claude's first instructions had me merge a change and then test it. I questioned that order, and testing has come first since. Each change arrives as a pull request with steps to try on my own PC.
 - **I used checks that don't need the code.** Each test has a small example I can redo on paper, and a way to break it on purpose to see whether the checks notice.
 
 **Claude was not always right.** The numbers held up, but the Skeptic found conclusions that were too strong, including a wrong main reason for how the first rule did after the 2020 crash. I had Claude fix those.
 
-## What four rules taught me
+## What five tests taught me
 
-**I tested four well-known trading rules, and none of them clearly beat buying SPY, a fund of about 500 large US companies, and leaving it alone.** Three lost badly and one tied.
+**I tested four well-known trading rules, one of them twice, and nothing clearly beat buying SPY, a fund of about 500 large US companies, and leaving it alone.** Four tests lost badly and one tied.
 
 | Rule | Years | $100 became | Same $100 in SPY | Worst drop, rule and SPY | Beat this share of random versions |
 |---|---|---|---|---|---|
@@ -30,15 +30,16 @@ I used Claude Code to build and test trading rules on real stock prices, with no
 | 2. [Own the three strongest sectors](#step-4-ride-the-strongest-sectors) | 2007-2026 | $690 | $683 | -46%, -55% | 77% |
 | 3. [Buy SPY after three down days](#step-6-buy-the-dip) | 1993-2026 | $262 | **$2,990** | -35%, -55% | 98.9% |
 | 4. [Buy big companies after a big jump](#step-7-follow-the-big-jump) | 2010-2026 | $225 | **$873** | -27%, -34% | 71.8% |
+| 5. [Rule 2 again, on countries](#step-8-ride-the-strongest-countries) | 1997-2026 | $478 | **$1,621** | -64%, -55% | 33% |
 
 Compare each rule with SPY on its own row, because the years differ. A random version trades in a similar pattern but leaves the days or the picks to chance. How that was done differs by rule, so the last column is a rough guide.
 
 **What I learned about markets**
 
-- **Waiting in cash is expensive.** Rules 1, 3 and 4 all spent time in cash while the market climbed. Rule 3 owned SPY only 25% of the time. Rule 2 was always invested, and it is the only one that kept up.
+- **Waiting in cash is expensive.** Rules 1, 3 and 4 all spent time in cash while the market climbed. Rule 3 owned SPY only 25% of the time. Rule 2 was always invested, and it is the only one that kept up. Being invested wasn't enough for rule 5, though, because most countries grew less than the US.
 - **Making money is not the same as skill.** Rule 4 more than doubled its money, but picking stocks at random on the same mornings typically made $202.
 - **Beating luck is not the same as beating SPY.** Rule 3 did better than almost every version that bought on random days, though much less so after 2010. Holding SPY still made 11 times as much, and trading costs took more than half of the rule's final money.
-- **Smaller drops were the best thing I found.** Rule 2 fell less than SPY in the 2008, 2020 and 2022 crashes, and only about 1 random try in 20 had as small a worst drop. Three crashes make that a hint, not proof.
+- **The best thing I found did not repeat.** Rule 2 fell less than SPY in the 2008, 2020 and 2022 crashes, and only about 1 random try in 20 had as small a worst drop. On countries the same rule's worst drop was no smaller than owning all of them.
 
 **What I learned about testing**
 
@@ -57,6 +58,7 @@ Compare each rule with SPY on its own row, because the years differ. A random ve
 - **Step 5:** follow that rule in a practice account, going forward from today. [Jump to it](#step-5-paper-trading).
 - **Step 6:** test a third rule, buying the dip. [Jump to it](#step-6-buy-the-dip).
 - **Step 7:** test a fourth rule, following big jumps in big companies. [Jump to it](#step-7-follow-the-big-jump).
+- **Step 8:** test the step 4 rule again, on countries instead of sectors. [Jump to it](#step-8-ride-the-strongest-countries).
 
 Every rule I try is listed in [RULES.md](RULES.md).
 
@@ -100,6 +102,12 @@ python chart_jump.py
 python check_jump.py
 python skeptic/step7/blind_test.py
 python skeptic/step7/attack_test.py
+python download_countries.py
+python countries.py
+python chart_countries.py
+python check_countries.py
+python skeptic/step8/blind_test.py
+python skeptic/step8/attack_test.py
 ```
 
 If `python` isn't recognized, use `py` instead. Command Prompt (`cmd`) works as well as PowerShell.
@@ -141,6 +149,11 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `chart_jump.py` | Draws that comparison, and where the random versions ended. |
 | `check_jump.py` | Tries to catch the step 7 test cheating or getting its sums wrong. |
 | `skeptic/step7/` | The Skeptic's own version, attacks and report for step 7. |
+| `download_countries.py` | Downloads the 17 country funds and removes 24 dividends that Yahoo lists twice. |
+| `countries.py` | Follows the step 4 rule on those funds, and prints how it did. |
+| `chart_countries.py` | Draws that comparison, and where the random versions ended. |
+| `check_countries.py` | Tries to catch the step 8 test cheating or getting its sums wrong. |
+| `skeptic/step8/` | The Skeptic's own version, attacks and report for step 8. |
 
 ## How to trust it without reading every line
 
@@ -423,3 +436,54 @@ It wrote its own version first, without seeing Claude's code or results, and pic
 - This is the fourth rule I have tried. The more I try, the likelier one looks good by luck.
 
 **A side note that does not count:** on my own seven stocks from step 1 since 2016 the rule made $191, against $441 for SPY.
+
+## Step 8: ride the strongest countries
+
+**Why this test:** the sector rule from step 4 tied with SPY and had a smaller worst drop. I wanted to know whether that was the rule or luck, and testing it again on the same ten funds can't say. So I kept the rule exactly the same and changed only the funds. The exact wording is in [RULES.md](RULES.md), saved before the test was run.
+
+**The rule:** at the end of each month, rank 17 country funds by how much they rose over the past year, and own the top three. They are all the single-country funds that launched together in March 1996, so nobody could pick winners with hindsight.
+
+![The rule against all 17 funds, SPY and random picks](charts/countries.png)
+
+What $100 became from April 1, 1997 to December 23, 2026:
+
+| | After costs | Before costs | Per year, after costs | Worst drop, after costs |
+|---|---|---|---|---|
+| **The rule** | **$478** | $587 | 5.4% | **-64%** |
+| All 17 funds equally | **$744** | $752 | 7.0% | -62% |
+| SPY, buy and hold | **$1,621** | $1,623 | 9.8% | -55% |
+
+**My guess before the test:** it would beat owning all 17 but not SPY, and its worst drop would be much smaller than all 17's. I was right about SPY and wrong about the other two.
+
+**What happened**
+
+- **Picking the strongest countries made less than owning all of them,** even before costs.
+- **It did not beat luck.** The bar set in advance was 99%. The rule beat 71% of versions that picked three new countries every month, but those trade far more and pay far more in costs. Against versions that traded as often as the rule, it beat only 33%.
+- **The worst drop was no smaller.** Both lost more than 60% in the 2008 crash, which hit nearly every country at once. The smaller drop was the best thing about the sector rule, and it did not show up here.
+- **It started well and then fell behind.** By June 2007, when the sector test begins, the rule had gained 271% against 214% for all 17. From then on it gained 29% against 137%. It last led in January 2011. The good early years beat only 81% of random versions, so they may have been luck too.
+
+**What this says about the sector rule.** It makes a big advantage from riding the strongest unlikely, because that should have shown up here too. It can't rule out a small one. The sector rule grew only 0.4 points a year faster than owning all ten sectors, and the Skeptic worked out that a real edge that small would still do this badly 23% of the time. The practice account keeps running the sector rule, since that was always about whether the system works by itself.
+
+**A mistake in the prices.** Yahoo's history for these funds includes 24 dividends that look false. Most are copies of dividends paid months earlier. Claude found them before running the test, by comparing Yahoo with the returns the fund company reported to US regulators in [2004](https://www.sec.gov/Archives/edgar/data/930667/000119312504189595/dncsr.htm) and [2005](https://www.sec.gov/Archives/edgar/data/930667/000119312505101030/dncsrs.htm), and removed them. For Italy the difference was 14% over five years. With them left in, the rule makes $479 and all 17 make $775, so the answer is the same.
+
+**What the Skeptic found**
+
+It wrote its own version first, without seeing Claude's code or results, and got the same numbers. Then it attacked Claude's version. **[Read its report](skeptic/step8/report.md).**
+
+- **Losing is solid.** It tried 50 versions, owning one to five funds and looking back 3 to 18 months. None beat SPY and 11 beat all 17. No level of trading costs or time of day saved the rule.
+- **One version passed the 99% bar, and I don't trust it.** It owns five funds, looks back nine months and ignores the latest month. With 50 tries, luck gives some version a score that high 9% of the time, and since June 2007 this one lost to all 17.
+- **Two of the claims on this page were too strong.** An earlier draft said the rule "worked for ten years and then stopped", and that this was simply evidence against the sector rule. Both are now reworded, and so is the part about the dividends.
+
+**Fixed since the report:** it lists 14 ways to break the test that `check_countries.py` missed. The checks now catch all 14, and the saved `attack_results.txt` is from a rerun after that fix.
+
+**Check it without reading the code**
+
+- Run `check_countries.py`. It includes a four-fund example you can redo on paper, and compares ten of the funds with the returns the fund company reported.
+- Break it on purpose: in `countries.py`, change `picks = decide(closes[funds])` to `picks = decide(closes[funds].shift(-21))`, which lets the rule see about a month ahead. `countries.py` will show far better results, and `check_countries.py` should say FAIL. Then change it back.
+
+**What this does not prove**
+
+- It is one stretch of history, and the US did unusually well in it.
+- In the early years some of these funds hardly traded, so some opening prices may be old ones.
+- Seven of the 17 funds, including Japan and Canada, could not be checked against the fund company's reported returns.
+- Taxes are left out. The rule swaps funds about ten times a year, so it would owe them far sooner than someone holding all 17.

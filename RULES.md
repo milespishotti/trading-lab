@@ -8,7 +8,7 @@ From rule 2 on, each rule is written here before it is tested, so nobody can qui
 | 2 | Ride the strongest: own the three sector funds that rose most in the past year | 4 | A tie. $690 against $683 for SPY, which luck easily explains. Its worst drop was smaller, 46% against 55% |
 | 3 | Buy the dip: buy SPY after three lower closes in a row, sell five trading days later | 6 | Lost badly to holding SPY, $262 against $2,990. It did beat 98.9% of random versions, just over the 98.3% bar, but that pass is fragile |
 | 4 | Follow the big jump: buy a big company's stock after it beats SPY by 8 points in a day, sell 42 trading days later | 7 | Lost badly to holding SPY, $225 against $873. It ended ahead of the middle random version ($202) but beat only 71.8% of them, far under the 98.75% bar |
-| 5 | Ride the strongest countries: rule 2 again, on 17 country funds | 8 | Not tested yet |
+| 5 | Ride the strongest countries: rule 2 again, on 17 country funds | 8 | Lost to owning all 17 equally, $478 against $744, and to SPY, $1,621. It beat 71% of one set of random versions and 33% of the fairer one, far under the 99% bar. Its worst drop was no smaller, 64% against 62% |
 
 ## Rule 2: ride the strongest
 
