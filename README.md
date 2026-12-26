@@ -86,6 +86,7 @@ python skeptic/step2/blind_test.py
 python skeptic/step2/attack_test.py
 python sectors.py
 python chart_sectors.py
+python chart_years.py
 python check_sectors.py
 python skeptic/step4/blind_test.py
 python skeptic/step4/attack_test.py
@@ -137,6 +138,7 @@ The prices land in `data` (they open in Excel) and the pictures in `charts`. Pri
 | `.github/workflows/check.yml` | Tests each pull request before it is merged. |
 | `sectors.py` | Pretends to follow the step 4 rule, and prints how it did. |
 | `chart_sectors.py` | Draws that comparison, and which funds the rule owned. |
+| `chart_years.py` | Draws what the rule and SPY gained or lost in each year. |
 | `check_sectors.py` | Tries to catch the step 4 test cheating or getting its sums wrong. |
 | `skeptic/step4/` | The Skeptic's own version, attacks and report for step 4. |
 | `dip.py` | Pretends to follow the step 6 rule, and prints how it did. |
@@ -264,7 +266,10 @@ What $100 became from June 1, 2007 to December 23, 2026:
 - **The win is recent.** The rule was behind SPY from March 2023 until October 12, 2026, and was behind on more than half of all days.
 - **Its worst drop was smaller,** 46% against 55%, both ending on March 9, 2009. It also fell less than SPY in the 2020 and 2022 crashes. In 2022 it owned energy all year, and gained 8% while SPY lost 18%.
 - **It paid for that in the good years.** From the 2009 low to September 2021 the rule grew $100 to $495, and SPY to $848.
+- **SPY won more of the years.** The rule beat it in 8 of 20, counting 2007 and 2026, which are partial years. One of the 8 is really a tie: in 2018 both lost about 5%.
 - **It leans on a few funds.** Without ITA, the defense fund added by hand because I like defense, the rule made $613. That is less than SPY, and slightly less than owning the other nine equally ($618). It also loses to SPY without tech ($495), energy ($552) or everyday goods ($647).
+
+![The rule and SPY, year by year](charts/years.png)
 
 **What the Skeptic found**
 
